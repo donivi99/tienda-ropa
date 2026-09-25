@@ -1,5 +1,7 @@
 # TiendaRopa - E-Commerce Full-Stack
 
+https://tienda-ropa-jet.vercel.app/
+
 Tienda online de ropa: React (Vite) + Express + Firebase Auth + Firestore.
 
 Monorepo con **npm workspaces**: `frontend/` y `backend/` en la raíz.
