@@ -153,7 +153,7 @@ async function cancelReusablePaymentIntentIfNeeded(paymentIntentId: string): Pro
       await stripe.paymentIntents.cancel(paymentIntentId);
     }
   } catch (err) {
-    console.error(`[payments] No se pudo cancelar PI obsoleto ${paymentIntentId}:`, err);
+    console.error('[payments] No se pudo cancelar PI obsoleto %s:', paymentIntentId, err);
   }
 }
 
@@ -222,7 +222,9 @@ export async function createStripePaymentIntent(orderId: string, userId: string)
       await stripe.paymentIntents.cancel(paymentIntent.id);
     } catch (err) {
       console.error(
-        `[payments] PI huérfano ${paymentIntent.id} tras fallo al vincular pedido ${orderId}:`,
+        '[payments] PI huérfano %s tras fallo al vincular pedido %s:',
+        paymentIntent.id,
+        orderId,
         err,
       );
     }
