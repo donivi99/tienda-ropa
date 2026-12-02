@@ -126,7 +126,9 @@ export async function releaseStripePaymentForOrder(
         await stripe.paymentIntents.cancel(paymentIntentId);
       } catch (err) {
         console.error(
-          `[payments] No se pudo cancelar PI ${paymentIntentId} del pedido ${orderId}:`,
+          '[payments] No se pudo cancelar PI %s del pedido %s:',
+          paymentIntentId,
+          orderId,
           err,
         );
       }
@@ -136,11 +138,11 @@ export async function releaseStripePaymentForOrder(
     if (action === 'refund') {
       const outcome = await issueRefundOrMarkPending(orderId, paymentIntentId, 'order_canceled');
       if (outcome === 'refunded') {
-        console.error(`[payments] Pedido ${orderId} reembolsado tras cancelación con cobro concurrente`);
+        console.error('[payments] Pedido %s reembolsado tras cancelación con cobro concurrente', orderId);
       }
     }
   } catch (err) {
-    console.error(`[payments] Error al liberar PI del pedido ${orderId}:`, err);
+    console.error('[payments] Error al liberar PI del pedido %s:', orderId, err);
   }
 }
 
