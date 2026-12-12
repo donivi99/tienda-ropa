@@ -1,6 +1,7 @@
 import 'dotenv/config';
-import { getAdminDb } from '../config/firebase.js';
-import { formatProductoId, getMaxProductoIdNumber } from '../utils/productoId.js';
+import { getAdminDb } from '../adapters/persistence/firebase.js';
+import { getMaxProductoIdNumber } from '../adapters/persistence/firestore-product-id-generator.js';
+import { formatProductoId } from '../domain/product/producto-id.js';
 
 const COUNTER_DOC = 'counters/products';
 const BATCH_SIZE = 500;
@@ -13,13 +14,13 @@ async function migrateProductoIds() {
   console.log(`Productos sin productoId: ${missing.length} de ${snapshot.size}`);
 
   if (missing.length === 0) {
-    const max = await getMaxProductoIdNumber(db);
+    const max = await getMaxProductoIdNumber();
     await db.doc(COUNTER_DOC).set({ last: max }, { merge: true });
     console.log(`Contador sincronizado en ${max}. Nada que migrar.`);
     return;
   }
 
-  let next = (await getMaxProductoIdNumber(db)) + 1;
+  let next = (await getMaxProductoIdNumber()) + 1;
 
   for (let i = 0; i < missing.length; i += BATCH_SIZE) {
     const batch = db.batch();

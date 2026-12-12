@@ -1,13 +1,14 @@
 import 'dotenv/config';
-import { getAdminDb } from '../config/firebase.js';
-import { generateProductoId } from '../services/productoIdService.js';
-import { SEED_PRODUCTS, prepareSeedProduct } from '../data/seedProductsData.js';
-import type { ProductInput } from '../types/index.js';
+import { getAdminDb } from '../adapters/persistence/firebase.js';
+import { createFirestoreProductIdGenerator } from '../adapters/persistence/firestore-product-id-generator.js';
+import type { ProductInput } from '../domain/product/product.js';
+import { SEED_PRODUCTS, prepareSeedProduct } from './seedProductsData.js';
 
 const BATCH_SIZE = 500;
 
 async function seedProducts() {
   const db = getAdminDb();
+  const productIds = createFirestoreProductIdGenerator();
   const collectionRef = db.collection('products');
   const now = new Date().toISOString();
 
@@ -18,7 +19,7 @@ async function seedProducts() {
     const chunk = SEED_PRODUCTS.slice(i, i + BATCH_SIZE);
 
     for (let j = 0; j < chunk.length; j++) {
-      const productoId = await generateProductoId();
+      const productoId = await productIds.nextProductoId();
       const prepared = prepareSeedProduct(chunk[j] as Omit<ProductInput, 'productoId'>, i + j, productoId);
       const ref = collectionRef.doc();
       batch.set(ref, {

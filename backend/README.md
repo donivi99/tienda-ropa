@@ -1,43 +1,85 @@
 # TiendaRopa — Backend
 
-API REST en Express + TypeScript. Autenticación con Firebase Auth; persistencia en Firestore vía Firebase Admin SDK.
+API REST en Express + TypeScript con **clean architecture** (ports & adapters). Autenticación con Firebase Auth; persistencia en Firestore vía Firebase Admin SDK.
 
 > Guía general del proyecto (instalación, frontend, despliegue): [README.md](../README.md)
 
 ## Stack
 
-| Capa | Tecnología |
+| Pieza | Tecnología |
 |------|------------|
 | Runtime | Node.js |
 | Framework | Express 4 |
 | Lenguaje | TypeScript |
 | Auth | Firebase Auth + Admin SDK |
 | Base de datos | Firestore |
+| Pagos | Stripe + PayPal (vía ports) |
+| Tests | `node:test` + `tsx` |
 | Puerto dev | 3000 |
+
+## Clean architecture
+
+```
+HTTP / webhooks
+      │
+      ▼
+ adapters/http  ──►  application/use-cases  ──►  domain (reglas puras)
+      │                      │
+      │                      ▼
+      └── adapters/*  ◄── application/ports (interfaces)
+```
+
+| Capa | Ruta | Qué contiene |
+|------|------|--------------|
+| **Domain** | `src/domain/` | Pricing, totales/shipping, sync de stock, transiciones admin, reglas Stripe/PayPal, categorías/`productoId`, política de email admin. Sin I/O. |
+| **Application** | `src/application/` | `ports/` (contratos) + `use-cases/` (órdenes, productos, auth, pagos, contacto). `_fakes/` para tests. |
+| **Adapters** | `src/adapters/` | Implementaciones: Firestore, Stripe/PayPal gateways, HTTP routes/middleware, auth Firebase, caché memoria. |
+| **Composition** | `composition-root.ts`, `app-root.ts` | Instancia adapters reales, crea use cases, expone routers/webhooks. |
+| **Entry** | `index.ts` | Helmet, CORS, rate limit; monta routers del composition root. |
+| **Scripts** | `src/scripts/` | Seeds y migraciones CLI (Firebase Admin). |
+| **Tests** | `src/tests/` | Suite legible por capa (`domain/`, `application/`, `adapters/`). |
+
+### Cómo se enchufan los adapters
+
+| Puerto (application) | Adapter |
+|----------------------|---------|
+| `ProductRepository`, `OrderRepository`, `UserRepository`, … | `adapters/persistence/firestore-*.ts` + `firebase.ts` |
+| `StripePaymentGateway` | `adapters/payments/stripe-gateway.ts` |
+| `PayPalPaymentGateway` | `adapters/payments/paypal-gateway.ts` |
+| `AuthClaimsGateway` | `adapters/auth/firebase-auth-gateway.ts` |
+| `CacheStore` | `adapters/cache/memory-cache.ts` |
+| HTTP | `adapters/http/routes/*` + `middleware/*` |
+
+Los use cases solo dependen de **ports**; el composition root inyecta las implementaciones.
 
 ## Estructura
 
 ```
 backend/src/
-├── index.ts              # Express app, Helmet, CORS, rate limit
-├── config/firebase.ts    # Admin SDK (credenciales en .env)
-├── middleware/
-│   ├── auth.ts           # verifyIdToken (checkRevoked)
-│   ├── admin.ts          # rol admin
-│   ├── validate.ts       # validadores de body (producto, pedido, perfil…)
-│   └── validatePayment.ts # validadores Stripe/PayPal (create, capture, webhook)
-├── routes/
-│   ├── auth.ts
-│   ├── products.ts
-│   ├── orders.ts
-│   ├── payments.ts       # Stripe + PayPal
-│   ├── admin.ts
-│   └── contact.ts
-├── services/             # Lógica de negocio + Firestore
-│   ├── paymentService.ts # Stripe + retry reembolsos multi-proveedor
-│   └── paypalService.ts  # PayPal Orders API v2
-├── scripts/              # Seeds y migraciones CLI
-└── utils/                # validación, caché, paymentOrder, stripePayment
+├── index.ts
+├── app-root.ts
+├── composition-root.ts
+├── domain/
+│   ├── order/           # totales, items/stock, transiciones, errores
+│   ├── payment/         # payment-order + stripe-payment-rules
+│   ├── product/         # product, category, producto-id
+│   ├── user/            # admin-policy
+│   └── pricing.ts
+├── application/
+│   ├── ports/           # interfaces (repos, gateways, cache)
+│   └── use-cases/       # auth, orders, products, payments, contact + _fakes/
+├── adapters/
+│   ├── persistence/     # Firestore + Firebase Admin
+│   ├── payments/        # Stripe, PayPal, external-api-retry
+│   ├── http/            # routes + middleware + validation
+│   ├── auth/            # Firebase token/claims gateway
+│   └── cache/           # memory-cache
+├── scripts/             # seedAdmin, seedProducts, migraciones, retry refunds
+└── tests/
+    ├── domain/
+    ├── application/
+    ├── adapters/
+    └── _helpers/
 ```
 
 ## Configuración
@@ -158,7 +200,7 @@ Stripe y PayPal comparten el mismo modelo de pedido y las mismas reglas de negoc
 - Carrera cancelación + cobro tardío (webhook) → reembolso automático en ambos proveedores.
 - Pedidos pendientes guardan `itemsAtCreation` para avisos de stock al reanudar el pago.
 
-Utilidades compartidas: `utils/paymentOrder.ts` (validación pedido pendiente, webhook PayPal). Lógica Stripe: `utils/stripePayment.ts`. Retry externo: `utils/externalApiRetry.ts`.
+Reglas compartidas en dominio: `domain/payment/payment-order.ts` (pedido pendiente, webhook PayPal) y `domain/payment/stripe-payment-rules.ts`. Retry HTTP externo: `adapters/payments/external-api-retry.ts`. Casos de uso: `application/use-cases/payments/*`.
 
 ### PayPal (Checkout Orders API v2)
 
@@ -339,25 +381,28 @@ Listado completo (incl. inactivos) para admin: `GET /api/admin/products`.
 
 `GET /api/health` → `{ status: "ok" }`
 
-## Middleware
+## Middleware (adapters HTTP)
 
-- **auth** — Verifica JWT de Firebase con `checkRevoked: true`
-- **admin** — Exige `role: admin` en token o Firestore
-- **validate** — Validadores: producto, pedido, perfil, contacto, etc.
-- **validatePayment** — Validadores de rutas de pago (`orderId`, `paypalOrderId`, cabeceras webhook PayPal)
+Ubicación: `adapters/http/middleware/`.
+
+- **auth** — Verifica JWT de Firebase (`AuthClaimsGateway`)
+- **admin** — Exige `role: admin` en token o perfil Firestore
+- **validate** — Validadores de body (producto, pedido, perfil, contacto…)
+- **validatePayment** — Body/cabeceras Stripe/PayPal (`orderId`, `paypalOrderId`, webhook)
 
 ## Scripts CLI
 
-Ejecutar desde `backend/` o con `npm run <script>` desde la raíz del monorepo.
+Código en `src/scripts/` (usan adapters de persistencia / `app-root`). Ejecutar desde `backend/` o con `npm run <script>` desde la raíz del monorepo.
 
 | Script | Comando | Descripción |
 |--------|---------|-------------|
 | Admin inicial | `npm run seed:admin` | Crea usuario admin + documento Firestore |
-| Catálogo | `npm run seed:products` | ~280 productos vía Admin SDK |
+| Catálogo | `npm run seed:products` | ~280 productos (`seedProductsData.ts`) vía Admin SDK |
 | IDs legibles | `npm run migrate:producto-ids` | Asigna `productoId` a productos sin él |
 | Categorías | `npm run migrate:categories` | `camisetas-cortas` → `camisetas`, etc. |
-| Reembolsos | `npm run retry:refunds` | Reintenta pedidos en `reembolso_pendiente` (Stripe y PayPal) |
-| Tests | `npm test` | Validadores, pagos, pedidos y transiciones admin |
+| Reembolsos | `npm run retry:refunds` | Reintenta `reembolso_pendiente` vía use case Stripe |
+| Tests | `npm test` | Suite en `src/tests/**/*.test.ts` |
+| Build | `npm run build` | `tsc` → `dist/` |
 
 ## Seguridad
 
@@ -387,15 +432,18 @@ Frontend (3001)                    Backend (3000)
 
 ## Tests
 
+Suite con `node:test` + `tsx`, pensada para **leer las reglas de negocio** del refactor:
+
 ```bash
-npm test
+cd backend
+npm test          # tsx --test "src/tests/**/*.test.ts"
+npm run build     # tsc (excluye src/tests)
 ```
 
-Incluye, entre otros:
+| Carpeta | Qué documenta |
+|---------|----------------|
+| `src/tests/domain/` | Pricing, totales/stock/transiciones, reglas de pago, catálogo y admin email |
+| `src/tests/application/` | Flujos de pedidos, productos, auth, pagos (Stripe/PayPal), contacto |
+| `src/tests/adapters/` | Validación/HTTP auth gates, fakes de pago y caché |
 
-- `validation.test.ts` — productos, pedidos, direcciones
-- `paymentOrder.test.ts` — validación PayPal, acciones de webhook
-- `paymentRelease.test.ts` — liberación de pagos Stripe
-- `stripePayment.test.ts` — Payment Intent vs pedido
-- `validatePayment.test.ts` — middleware rutas PayPal
-- `adminOrderTransitions.test.ts`, `orderItems.test.ts`
+~36 tests con nombres descriptivos y comentarios de sección. Los fakes viven en `application/use-cases/_fakes/` (sin Firebase/Stripe reales).

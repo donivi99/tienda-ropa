@@ -1,8 +1,8 @@
 import 'dotenv/config';
-import { retryPendingRefunds } from '../services/paymentService.js';
+import { getAppRoot } from '../app-root.js';
 
 async function main() {
-  const result = await retryPendingRefunds();
+  const result = await getAppRoot().useCases.stripe.retryPendingRefunds();
   console.log(
     `Reembolsos pendientes: ${result.processed} procesados, ${result.resolved} resueltos, ${result.failed} fallidos`,
   );
