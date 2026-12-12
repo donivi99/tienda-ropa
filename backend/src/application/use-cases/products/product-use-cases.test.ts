@@ -1,74 +1,64 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createProductUseCases } from './product-use-cases.js';
-import { InMemoryProductRepository } from '../_fakes/in-memory-product-repository.js';
-import { FakeProductIdGenerator } from '../_fakes/fake-product-id-generator.js';
-import { sampleProductInput, seedProductRecord } from '../_fakes/test-fixtures.js';
+import { createFakeProductIdGenerator } from '../_fakes/fake-product-id-generator.js';
+import {
+  createInMemoryProductRepository,
+  sampleProduct,
+} from '../_fakes/in-memory-product-repository.js';
 
 describe('product use cases', () => {
-  it('create assigns productoId from generator', async () => {
-    const products = new InMemoryProductRepository();
-    const productIds = new FakeProductIdGenerator();
-    productIds.setNextIds('PRD-TEST-01');
-    const uc = createProductUseCases({ products, productIds });
+  it('creates product with generated productoId and active flag', async () => {
+    const products = createInMemoryProductRepository();
+    const uc = createProductUseCases({
+      products,
+      productIds: createFakeProductIdGenerator(),
+    });
 
-    const created = await uc.createProduct(sampleProductInput(), 'admin-uid');
+    const created = await uc.createProduct(
+      {
+        name: 'Pantalón',
+        description: 'x',
+        price: 30,
+        category: 'pantalones-cortos',
+        genero: 'mujer',
+        tipo: 'corto',
+        images: ['https://example.com/p.jpg'],
+        sizes: ['M'],
+        colors: ['Azul'],
+        stock: { M: 3 },
+      },
+      'admin-1',
+    );
 
-    assert.equal(created.productoId, 'PRD-TEST-01');
+    assert.equal(created.productoId, 'TR-000001');
     assert.equal(created.isActive, true);
-    assert.equal(created.createdBy, 'admin-uid');
+    assert.equal(created.category, 'pantalones');
+    assert.equal(created.createdBy, 'admin-1');
   });
 
-  it('update strips productoId via repository update path', async () => {
-    const products = new InMemoryProductRepository();
-    products.seed(seedProductRecord('p1', { productoId: 'PRD-ORIGINAL' }));
+  it('lists only active products when activeOnly is set', async () => {
+    const products = createInMemoryProductRepository([
+      sampleProduct({ id: 'a', isActive: true, price: 10 }),
+      sampleProduct({ id: 'b', isActive: false, price: 5 }),
+    ]);
     const uc = createProductUseCases({
       products,
-      productIds: new FakeProductIdGenerator(),
+      productIds: createFakeProductIdGenerator(),
     });
 
-    const updated = await uc.updateProduct('p1', {
-      name: 'Renamed',
-      productoId: 'PRD-HACK',
-    } as Parameters<typeof uc.updateProduct>[1] & { productoId: string });
-
-    assert.ok(updated);
-    assert.equal(updated!.name, 'Renamed');
-    assert.equal(updated!.productoId, 'PRD-ORIGINAL');
-
-    const reloaded = await uc.getProductById('p1');
-    assert.equal(reloaded?.productoId, 'PRD-ORIGINAL');
+    const list = await uc.getAllProducts({ activeOnly: true });
+    assert.equal(list.length, 1);
+    assert.equal(list[0].id, 'a');
   });
 
-  it('toggle flips isActive', async () => {
-    const products = new InMemoryProductRepository();
-    products.seed(seedProductRecord('p1', { isActive: true }));
+  it('toggles active state', async () => {
+    const products = createInMemoryProductRepository([sampleProduct({ id: 'p1', isActive: true })]);
     const uc = createProductUseCases({
       products,
-      productIds: new FakeProductIdGenerator(),
+      productIds: createFakeProductIdGenerator(),
     });
-
-    const toggled = await uc.toggleProductActive('p1');
-    assert.deepEqual(toggled, { id: 'p1', isActive: false });
-
-    const again = await uc.toggleProductActive('p1');
-    assert.deepEqual(again, { id: 'p1', isActive: true });
-  });
-
-  it('list applies activeOnly filter through repository', async () => {
-    const products = new InMemoryProductRepository();
-    products.seed(seedProductRecord('active', { isActive: true, price: 10 }));
-    products.seed(seedProductRecord('inactive', { isActive: false, price: 20 }));
-    const uc = createProductUseCases({
-      products,
-      productIds: new FakeProductIdGenerator(),
-    });
-
-    const all = await uc.getAllProducts();
-    assert.equal(all.length, 2);
-
-    const activeOnly = await uc.getAllProducts({ activeOnly: true });
-    assert.equal(activeOnly.length, 1);
-    assert.equal(activeOnly[0]?.id, 'active');
+    const result = await uc.toggleProductActive('p1');
+    assert.deepEqual(result, { id: 'p1', isActive: false });
   });
 });

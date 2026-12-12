@@ -1,30 +1,19 @@
-interface CacheEntry<T> {
-  value: T;
-  expiresAt: number;
-}
+import { getDefaultMemoryCacheStore } from '../adapters/cache/memory-cache.js';
 
-const store = new Map<string, CacheEntry<unknown>>();
+const cache = getDefaultMemoryCacheStore();
 
 export function getCached<T>(key: string): T | null {
-  const entry = store.get(key);
-  if (!entry) return null;
-  if (Date.now() > entry.expiresAt) {
-    store.delete(key);
-    return null;
-  }
-  return entry.value as T;
+  return cache.get<T>(key);
 }
 
 export function setCached<T>(key: string, value: T, ttlMs: number): void {
-  store.set(key, { value, expiresAt: Date.now() + ttlMs });
+  cache.set(key, value, ttlMs);
 }
 
 export function invalidateCache(key: string): void {
-  store.delete(key);
+  cache.invalidate(key);
 }
 
 export function invalidateCachePrefix(prefix: string): void {
-  for (const key of store.keys()) {
-    if (key.startsWith(prefix)) store.delete(key);
-  }
+  cache.invalidatePrefix(prefix);
 }

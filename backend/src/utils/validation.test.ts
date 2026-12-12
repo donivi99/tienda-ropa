@@ -4,8 +4,8 @@ import {
   validateShippingAddressFields,
   validateProfileAddressFields,
   SPAIN_CP_REGEX,
-} from './validation.js';
-import { validateProduct, validateProductUpdate, validateOrder } from '../middleware/validate.js';
+} from '../adapters/http/validation.js';
+import { validateProduct, validateProductUpdate, validateOrder } from '../adapters/http/middleware/validate.js';
 
 describe('validateProduct', () => {
   it('rejects missing name', () => {

@@ -1,152 +1,128 @@
-import type { ProductInput, ProductRecord } from '../../../domain/product/product.js';
-import type { StockSyncProduct } from '../../../domain/order/order-items.js';
 import { StockInsufficientError } from '../../../domain/order/errors.js';
+import type { StockSyncProduct } from '../../../domain/order/order-items.js';
 import { normalizeProductCategory } from '../../../domain/product/product-category.js';
+import type { ProductInput, ProductRecord } from '../../../domain/product/product.js';
 import type { ProductFilters, ProductRepository } from '../../ports/product-repository.js';
 
-export class InMemoryProductRepository implements ProductRepository {
-  private products = new Map<string, ProductRecord>();
-  private seq = 0;
+export function createInMemoryProductRepository(
+  seed: ProductRecord[] = [],
+): ProductRepository & { _all: () => ProductRecord[] } {
+  const products = new Map<string, ProductRecord>(seed.map((p) => [p.id, { ...p }]));
 
-  seed(product: ProductRecord): void {
-    this.products.set(product.id, { ...product });
-  }
+  return {
+    _all: () => [...products.values()],
 
-  private nextId(): string {
-    this.seq += 1;
-    return `prod-${this.seq}`;
-  }
-
-  async findAll(filters?: ProductFilters): Promise<ProductRecord[]> {
-    let list = [...this.products.values()];
-    if (filters?.genero) {
-      list = list.filter((p) => p.genero === filters.genero);
-    }
-    if (filters?.tipo) {
-      list = list.filter((p) => p.tipo === filters.tipo);
-    }
-    if (filters?.category) {
-      list = list.filter((p) => p.category === filters.category);
-    }
-    list.sort((a, b) => a.price - b.price);
-    if (filters?.activeOnly) {
-      list = list.filter((p) => p.isActive !== false);
-    }
-    return list.map((p) => ({ ...p }));
-  }
-
-  async findById(id: string): Promise<ProductRecord | null> {
-    const p = this.products.get(id);
-    return p ? { ...p } : null;
-  }
-
-  async findStockViewById(id: string): Promise<StockSyncProduct | null> {
-    const p = this.products.get(id);
-    if (!p) return null;
-    return {
-      name: p.name,
-      price: p.price,
-      discountPercent: p.discountPercent,
-      images: p.images,
-      sizes: p.sizes,
-      colors: p.colors,
-      stock: { ...p.stock },
-      isActive: p.isActive,
-    };
-  }
-
-  async findByCreator(uid: string): Promise<ProductRecord[]> {
-    return [...this.products.values()]
-      .filter((p) => p.createdBy === uid)
-      .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
-      .map((p) => ({ ...p }));
-  }
-
-  async create(
-    data: ProductInput & {
-      productoId: string;
-      isActive: boolean;
-      createdBy: string;
-      createdAt: string;
-      updatedAt: string;
+    async findAll(filters?: ProductFilters) {
+      let list = [...products.values()];
+      if (filters?.genero) list = list.filter((p) => p.genero === filters.genero);
+      if (filters?.tipo) list = list.filter((p) => p.tipo === filters.tipo);
+      if (filters?.category) list = list.filter((p) => p.category === filters.category);
+      if (filters?.activeOnly) list = list.filter((p) => p.isActive !== false);
+      return list.sort((a, b) => a.price - b.price);
     },
-  ): Promise<ProductRecord> {
-    const id = this.nextId();
-    const record: ProductRecord = {
-      id,
-      ...data,
-      category: normalizeProductCategory(data.category) as string,
-    };
-    this.products.set(id, record);
-    return { ...record };
-  }
 
-  async update(id: string, data: Record<string, unknown>): Promise<ProductRecord | null> {
-    const existing = this.products.get(id);
-    if (!existing) return null;
+    async findById(id) {
+      return products.get(id) ?? null;
+    },
 
-    const { productoId: _ignored, ...rest } = data;
-    const updatePayload: Record<string, unknown> = {
-      ...rest,
-      ...(rest.category !== undefined
-        ? { category: normalizeProductCategory(rest.category as string) }
-        : {}),
-      updatedAt: new Date().toISOString(),
-    };
+    async findStockViewById(id) {
+      const p = products.get(id);
+      return p ? (p as StockSyncProduct) : null;
+    },
 
-    const updated = { ...existing, ...updatePayload } as ProductRecord;
-    this.products.set(id, updated);
-    return { ...updated };
-  }
+    async findByCreator(uid) {
+      return [...products.values()].filter((p) => p.createdBy === uid);
+    },
 
-  async delete(id: string): Promise<boolean> {
-    return this.products.delete(id);
-  }
+    async create(data) {
+      const id = `prod_${products.size + 1}`;
+      const record: ProductRecord = {
+        id,
+        ...data,
+        category: normalizeProductCategory(data.category) as string,
+      };
+      products.set(id, record);
+      return record;
+    },
 
-  async toggleActive(id: string): Promise<{ id: string; isActive: boolean } | null> {
-    const existing = this.products.get(id);
-    if (!existing) return null;
-    const isActive = existing.isActive === false ? true : false;
-    existing.isActive = isActive;
-    existing.updatedAt = new Date().toISOString();
-    return { id, isActive };
-  }
+    async update(id, data) {
+      const existing = products.get(id);
+      if (!existing) return null;
+      const { productoId: _ignored, ...safe } = data as Record<string, unknown> & {
+        productoId?: string;
+      };
+      const next = {
+        ...existing,
+        ...safe,
+        ...(safe.category !== undefined
+          ? { category: normalizeProductCategory(safe.category as string) as string }
+          : {}),
+        updatedAt: new Date().toISOString(),
+      } as ProductRecord;
+      products.set(id, next);
+      return next;
+    },
 
-  async decrementStockForItems(
-    items: Array<{ productId: string; selectedSize: string; quantity: number; name?: string }>,
-  ): Promise<void> {
-    for (const item of items) {
-      const product = this.products.get(item.productId);
-      if (!product) {
-        throw new Error(`Producto ${item.name ?? item.productId} no encontrado`);
+    async delete(id) {
+      return products.delete(id);
+    },
+
+    async toggleActive(id) {
+      const existing = products.get(id);
+      if (!existing) return null;
+      const isActive = !(existing.isActive ?? true);
+      products.set(id, { ...existing, isActive });
+      return { id, isActive };
+    },
+
+    async decrementStockForItems(items) {
+      for (const item of items) {
+        const product = products.get(item.productId);
+        if (!product) {
+          throw new StockInsufficientError(`Producto ${item.productId} no encontrado`);
+        }
+        const stock = { ...(product.stock ?? {}) };
+        const available = stock[item.selectedSize] ?? 0;
+        if (available < item.quantity) {
+          throw new StockInsufficientError(
+            `Stock insuficiente para ${item.name ?? 'producto'} (talla ${item.selectedSize})`,
+          );
+        }
+        stock[item.selectedSize] = available - item.quantity;
+        products.set(item.productId, { ...product, stock });
       }
-      const available = product.stock[item.selectedSize] ?? 0;
-      if (available < item.quantity) {
-        throw new StockInsufficientError(
-          `Stock insuficiente para ${item.name ?? 'producto'} (talla ${item.selectedSize})`,
-        );
+    },
+
+    async restoreStockForItems(items) {
+      for (const item of items) {
+        const product = products.get(item.productId);
+        if (!product) continue;
+        const stock = { ...(product.stock ?? {}) };
+        stock[item.selectedSize] = (stock[item.selectedSize] ?? 0) + item.quantity;
+        products.set(item.productId, { ...product, stock });
       }
-    }
+    },
+  };
+}
 
-    for (const item of items) {
-      const product = this.products.get(item.productId)!;
-      const available = product.stock[item.selectedSize] ?? 0;
-      product.stock[item.selectedSize] = available - item.quantity;
-    }
-  }
-
-  async restoreStockForItems(
-    items: Array<{ productId: string; selectedSize: string; quantity: number }>,
-  ): Promise<void> {
-    for (const item of items) {
-      const product = this.products.get(item.productId);
-      if (!product) continue;
-      const available = product.stock[item.selectedSize] ?? 0;
-      product.stock[item.selectedSize] = available + item.quantity;
-    }
-  }
-
-  getStock(productId: string, size: string): number {
-    return this.products.get(productId)?.stock[size] ?? 0;
-  }
+export function sampleProduct(overrides: Partial<ProductRecord> = {}): ProductRecord {
+  return {
+    id: 'prod-1',
+    name: 'Camiseta',
+    description: 'Test',
+    price: 20,
+    category: 'camisetas',
+    genero: 'hombre',
+    tipo: 'corto',
+    images: ['https://example.com/a.jpg'],
+    sizes: ['M', 'L'],
+    colors: ['Negro'],
+    stock: { M: 10, L: 5 },
+    isActive: true,
+    productoId: 'TR-000001',
+    createdBy: 'admin',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    ...overrides,
+  };
 }

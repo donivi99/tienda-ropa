@@ -1,11 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type Stripe from 'stripe';
+import { PaymentValidationError, type OrderPaymentRecord } from '../domain/payment/payment-order.js';
 import {
   assertPaymentIntentMatchesOrder,
-  PaymentValidationError,
-  type OrderPaymentRecord,
-} from './stripePayment.js';
+  type PaymentIntentSnapshot,
+} from '../domain/payment/stripe-payment-rules.js';
 
 function baseOrder(overrides: Partial<OrderPaymentRecord> = {}): OrderPaymentRecord {
   return {
@@ -18,14 +17,14 @@ function baseOrder(overrides: Partial<OrderPaymentRecord> = {}): OrderPaymentRec
   };
 }
 
-function basePaymentIntent(overrides: Partial<Stripe.PaymentIntent> = {}): Stripe.PaymentIntent {
+function basePaymentIntent(overrides: Partial<PaymentIntentSnapshot> = {}): PaymentIntentSnapshot {
   return {
     id: 'pi_test_123',
     amount: 2499,
     status: 'succeeded',
     metadata: { orderId: 'order-1', userId: 'user-1' },
     ...overrides,
-  } as Stripe.PaymentIntent;
+  };
 }
 
 describe('assertPaymentIntentMatchesOrder', () => {

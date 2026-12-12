@@ -1,15 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type Stripe from 'stripe';
 import {
   isOrderPaymentReleasable,
   PaymentValidationError,
   type OrderPaymentRecord,
-} from './paymentOrder.js';
+} from '../domain/payment/payment-order.js';
 import {
   getStripePaymentReleaseAction,
   validatePaymentIntentIdentity,
-} from './stripePayment.js';
+  type PaymentIntentSnapshot,
+} from '../domain/payment/stripe-payment-rules.js';
 
 describe('isOrderPaymentReleasable', () => {
   it('returns true for pendiente_pago, pago_fallido, reembolsado and reembolso_pendiente', () => {
@@ -52,11 +52,12 @@ describe('validatePaymentIntentIdentity', () => {
     stripePaymentIntentId: 'pi_test_123',
   };
 
-  const paymentIntent = {
+  const paymentIntent: PaymentIntentSnapshot = {
     id: 'pi_test_123',
     amount: 1999,
+    status: 'succeeded',
     metadata: { orderId: 'order-1', userId: 'user-1' },
-  } as unknown as Stripe.PaymentIntent;
+  };
 
   it('passes when metadata, amount and PI id match', () => {
     assert.doesNotThrow(() => validatePaymentIntentIdentity(order, paymentIntent));
@@ -68,7 +69,7 @@ describe('validatePaymentIntentIdentity', () => {
         validatePaymentIntentIdentity(order, {
           ...paymentIntent,
           metadata: { orderId: 'other', userId: 'user-1' },
-        } as Stripe.PaymentIntent),
+        }),
       PaymentValidationError,
     );
   });
@@ -79,7 +80,7 @@ describe('validatePaymentIntentIdentity', () => {
         validatePaymentIntentIdentity(order, {
           ...paymentIntent,
           id: 'pi_other',
-        } as Stripe.PaymentIntent),
+        }),
       PaymentValidationError,
     );
   });

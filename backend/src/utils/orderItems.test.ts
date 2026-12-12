@@ -1,11 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type { OrderItem } from '../types/index.js';
+import type { OrderItem } from '../domain/order/order.js';
 import {
   computeAppliedQuantity,
   syncSingleOrderItemWithStock,
   type StockSyncProduct,
-} from './orderItems.js';
+} from '../domain/order/order-items.js';
 
 function baseItem(overrides: Partial<OrderItem> = {}): OrderItem {
   return {

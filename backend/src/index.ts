@@ -5,19 +5,13 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import authRoutes from './routes/auth.js';
-import productRoutes from './routes/products.js';
-import orderRoutes from './routes/orders.js';
-import adminRoutes from './routes/admin.js';
-import contactRoutes from './routes/contact.js';
-import paymentRoutes, { paypalWebhookHandler, stripeWebhookHandler } from './routes/payments.js';
-import { validatePayPalWebhookHeaders } from './middleware/validatePayment.js';
-import { isPayPalConfigured } from './services/paypalService.js';
-import { isStripeConfigured } from './services/paymentService.js';
+import { getAppRoot } from './app-root.js';
+
+const appRoot = getAppRoot();
 
 if (
   process.env.NODE_ENV === 'production' &&
-  isStripeConfigured() &&
+  appRoot.isStripeConfigured() &&
   !process.env.STRIPE_WEBHOOK_SECRET?.trim()
 ) {
   throw new Error('STRIPE_WEBHOOK_SECRET es obligatorio en producción cuando Stripe está configurado');
@@ -25,7 +19,7 @@ if (
 
 if (
   process.env.NODE_ENV === 'production' &&
-  isPayPalConfigured() &&
+  appRoot.isPayPalConfigured() &&
   !process.env.PAYPAL_WEBHOOK_ID?.trim()
 ) {
   throw new Error('PAYPAL_WEBHOOK_ID es obligatorio en producción cuando PayPal está configurado');
@@ -95,18 +89,17 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Webhooks: cuerpo raw para verificar firma (antes de express.json)
 app.post(
   '/api/payments/stripe/webhook',
   express.raw({ type: 'application/json' }),
-  stripeWebhookHandler,
+  appRoot.webhooks.stripe,
 );
 
 app.post(
   '/api/payments/paypal/webhook',
   express.raw({ type: 'application/json' }),
-  validatePayPalWebhookHeaders,
-  paypalWebhookHandler,
+  appRoot.webhooks.validatePayPalWebhookHeaders,
+  appRoot.webhooks.paypal,
 );
 
 app.use(express.json());
@@ -116,12 +109,12 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/payments', paymentRoutes);
-app.use('/api/admin', adminRoutes);
-app.use('/api/contact', contactRoutes);
+app.use('/api/auth', appRoot.routers.auth);
+app.use('/api/products', appRoot.routers.products);
+app.use('/api/orders', appRoot.routers.orders);
+app.use('/api/payments', appRoot.routers.payments);
+app.use('/api/admin', appRoot.routers.admin);
+app.use('/api/contact', appRoot.routers.contact);
 
 if (process.env.NODE_ENV === 'production') {
   const frontendDist = path.resolve(__dirname, '../../frontend/dist');

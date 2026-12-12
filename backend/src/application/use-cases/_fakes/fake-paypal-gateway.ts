@@ -1,93 +1,63 @@
 import type {
   PayPalOrderSnapshot,
   PayPalPaymentGateway,
-  PayPalRefundResult,
 } from '../../ports/paypal-payment-gateway.js';
 
-export class FakePayPalGateway implements PayPalPaymentGateway {
-  configured = true;
-  readonly orders = new Map<string, PayPalOrderSnapshot>();
-  readonly captureCalls: string[] = [];
-  readonly refundCalls: Array<{ captureId: string; requestId: string }> = [];
-  nextCaptureShouldFail = false;
+export function createFakePayPalGateway(options?: {
+  configured?: boolean;
+}): PayPalPaymentGateway & {
+  orders: Map<string, PayPalOrderSnapshot>;
+} {
+  const orders = new Map<string, PayPalOrderSnapshot>();
+  let seq = 0;
+  const configured = options?.configured ?? true;
 
-  isConfigured(): boolean {
-    return this.configured;
-  }
-
-  seedOrder(order: PayPalOrderSnapshot): void {
-    this.orders.set(order.id, structuredClone(order));
-  }
-
-  async getOrder(paypalOrderId: string): Promise<PayPalOrderSnapshot> {
-    const order = this.orders.get(paypalOrderId);
-    if (!order) {
-      throw new Error(`PayPal order ${paypalOrderId} not found`);
-    }
-    return structuredClone(order);
-  }
-
-  async createCheckoutOrder(params: {
-    orderId: string;
-    amountValue: string;
-    requestId: string;
-  }): Promise<PayPalOrderSnapshot> {
-    void params.requestId;
-    const id = `PAYPAL-${this.orders.size + 1}`;
-    const snapshot: PayPalOrderSnapshot = {
-      id,
-      status: 'CREATED',
-      purchaseUnits: [
-        {
-          referenceId: params.orderId,
-          customId: params.orderId,
-          amount: { currencyCode: 'EUR', value: params.amountValue },
-        },
-      ],
-    };
-    this.orders.set(id, snapshot);
-    return structuredClone(snapshot);
-  }
-
-  async captureOrder(paypalOrderId: string, requestId: string): Promise<PayPalOrderSnapshot> {
-    this.captureCalls.push(paypalOrderId);
-    void requestId;
-    if (this.nextCaptureShouldFail) {
-      throw new Error('capture failed');
-    }
-    const existing = this.orders.get(paypalOrderId);
-    if (!existing) {
-      throw new Error(`PayPal order ${paypalOrderId} not found`);
-    }
-    const captureId = `cap-${paypalOrderId}`;
-    const completed: PayPalOrderSnapshot = {
-      ...existing,
-      status: 'COMPLETED',
-      purchaseUnits: [
-        {
-          ...existing.purchaseUnits?.[0],
-          payments: {
-            captures: [{ id: captureId, status: 'COMPLETED', amount: existing.purchaseUnits?.[0]?.amount }],
+  return {
+    orders,
+    isConfigured: () => configured,
+    async getOrder(paypalOrderId) {
+      const order = orders.get(paypalOrderId);
+      if (!order) throw new Error('PayPal order not found');
+      return order;
+    },
+    async createCheckoutOrder({ orderId, amountValue }) {
+      seq += 1;
+      const id = `paypal_${seq}`;
+      const snapshot: PayPalOrderSnapshot = {
+        id,
+        status: 'CREATED',
+        purchaseUnits: [
+          {
+            referenceId: orderId,
+            customId: orderId,
+            amount: { currencyCode: 'EUR', value: amountValue },
           },
-        },
-      ],
-    };
-    this.orders.set(paypalOrderId, completed);
-    return structuredClone(completed);
-  }
-
-  async refundCapture(captureId: string, requestId: string): Promise<PayPalRefundResult> {
-    this.refundCalls.push({ captureId, requestId });
-    return { id: `ref-${captureId}` };
-  }
-
-  async verifyWebhookSignature(
-    headers: Record<string, string | string[] | undefined>,
-    event: unknown,
-    webhookId: string,
-  ): Promise<void> {
-    void headers;
-    void event;
-    void webhookId;
-  }
+        ],
+      };
+      orders.set(id, snapshot);
+      return snapshot;
+    },
+    async captureOrder(paypalOrderId) {
+      const existing = orders.get(paypalOrderId);
+      if (!existing) throw new Error('PayPal order not found');
+      const captured: PayPalOrderSnapshot = {
+        ...existing,
+        status: 'COMPLETED',
+        purchaseUnits: existing.purchaseUnits?.map((u) => ({
+          ...u,
+          payments: {
+            captures: [{ id: `cap_${paypalOrderId}`, status: 'COMPLETED', amount: u.amount }],
+          },
+        })),
+      };
+      orders.set(paypalOrderId, captured);
+      return captured;
+    },
+    async refundCapture(captureId) {
+      return { id: `refund_${captureId}` };
+    },
+    async verifyWebhookSignature() {
+      // no-op success
+    },
+  };
 }

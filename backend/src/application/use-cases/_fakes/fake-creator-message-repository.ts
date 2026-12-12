@@ -3,19 +3,16 @@ import type {
   CreatorMessageRepository,
 } from '../../ports/creator-message-repository.js';
 
-export interface StoredCreatorMessage extends CreatorMessageInput {
-  id: string;
-  uid: string;
-}
-
-export class FakeCreatorMessageRepository implements CreatorMessageRepository {
-  readonly messages: StoredCreatorMessage[] = [];
-  private seq = 0;
-
-  async create(uid: string, data: CreatorMessageInput): Promise<{ id: string }> {
-    this.seq += 1;
-    const id = `msg-${this.seq}`;
-    this.messages.push({ id, uid, ...data });
-    return { id };
-  }
+export function createFakeCreatorMessageRepository(): CreatorMessageRepository & {
+  messages: Array<{ id: string; uid: string } & CreatorMessageInput>;
+} {
+  const messages: Array<{ id: string; uid: string } & CreatorMessageInput> = [];
+  return {
+    messages,
+    async create(uid, data) {
+      const id = `msg_${messages.length + 1}`;
+      messages.push({ id, uid, ...data });
+      return { id };
+    },
+  };
 }

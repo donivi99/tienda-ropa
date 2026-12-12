@@ -1,23 +1,25 @@
 import type { AuthClaimsGateway, VerifiedToken } from '../../ports/auth-claims-gateway.js';
 
-export class FakeAuthClaimsGateway implements AuthClaimsGateway {
-  readonly roleClaims = new Map<string, string>();
-  readonly usersByEmail = new Map<string, { uid: string; email?: string }>();
-  tokens = new Map<string, VerifiedToken>();
+export function createFakeAuthClaimsGateway(options?: {
+  tokens?: Map<string, VerifiedToken>;
+  emails?: Map<string, { uid: string; email?: string }>;
+}): AuthClaimsGateway & { claims: Map<string, string> } {
+  const claims = new Map<string, string>();
+  const tokens = options?.tokens ?? new Map();
+  const emails = options?.emails ?? new Map();
 
-  async verifyIdToken(token: string): Promise<VerifiedToken> {
-    const verified = this.tokens.get(token);
-    if (!verified) {
-      throw new Error('Invalid token');
-    }
-    return verified;
-  }
-
-  async setRoleClaim(uid: string, role: string): Promise<void> {
-    this.roleClaims.set(uid, role);
-  }
-
-  async getUserByEmail(email: string): Promise<{ uid: string; email?: string } | null> {
-    return this.usersByEmail.get(email.toLowerCase()) ?? null;
-  }
+  return {
+    claims,
+    async verifyIdToken(token) {
+      const found = tokens.get(token);
+      if (!found) throw new Error('invalid token');
+      return found;
+    },
+    async setRoleClaim(uid, role) {
+      claims.set(uid, role);
+    },
+    async getUserByEmail(email) {
+      return emails.get(email.trim().toLowerCase()) ?? null;
+    },
+  };
 }

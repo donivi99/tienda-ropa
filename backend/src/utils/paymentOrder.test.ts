@@ -8,7 +8,7 @@ import {
   PaymentValidationError,
   resolvePayPalCaptureWebhookAction,
   type OrderPaymentRecord,
-} from './paymentOrder.js';
+} from '../domain/payment/payment-order.js';
 
 describe('formatPayPalAmount', () => {
   it('formats euros with two decimals', () => {
