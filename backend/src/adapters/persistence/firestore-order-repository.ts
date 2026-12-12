@@ -12,11 +12,12 @@ import type { OrderInput, OrderItem, OrderStatus, RefundPendingReason } from '..
 import type { PaymentProvider } from '../../domain/payment/payment-order.js';
 import { StockInsufficientError } from '../../domain/order/errors.js';
 
-function docToOrder(id: string, data: FirebaseFirestore.DocumentData): OrderRecord {
+/** Maps a Firestore order document into the application OrderRecord shape. */
+export function docToOrder(id: string, data: FirebaseFirestore.DocumentData): OrderRecord {
   return { id, ...data } as OrderRecord;
 }
 
-function sortOrdersByCreatedAtDesc<T extends { createdAt?: string }>(orders: T[]): T[] {
+export function sortOrdersByCreatedAtDesc<T extends { createdAt?: string }>(orders: T[]): T[] {
   return [...orders].sort((a, b) => {
     const ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;

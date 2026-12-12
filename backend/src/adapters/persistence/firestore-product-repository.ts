@@ -5,7 +5,8 @@ import type { ProductFilters, ProductRepository } from '../../application/ports/
 import { StockInsufficientError } from '../../domain/order/errors.js';
 import { normalizeProductCategory } from '../../domain/product/product-category.js';
 
-function mapDocToProduct(doc: FirebaseFirestore.DocumentSnapshot): ProductRecord {
+/** Maps a Firestore product snapshot into the domain ProductRecord shape. */
+export function mapDocToProduct(doc: { id: string; data: () => FirebaseFirestore.DocumentData | undefined }): ProductRecord {
   return { id: doc.id, ...doc.data() } as ProductRecord;
 }
 
