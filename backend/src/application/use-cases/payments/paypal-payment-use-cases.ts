@@ -264,7 +264,7 @@ export function createPayPalPaymentUseCases(deps: PayPalPaymentUseCasesDeps) {
         );
       }
     } catch (err) {
-      console.error(`[payments] No se pudo consultar orden PayPal ${paypalOrderId}:`, err);
+      console.error('[payments] No se pudo consultar orden PayPal %s:', paypalOrderId, err);
     }
   }
 
@@ -293,7 +293,7 @@ export function createPayPalPaymentUseCases(deps: PayPalPaymentUseCasesDeps) {
   ): Promise<void> {
     const raw = await orders.getOrderById(orderId);
     if (!raw) {
-      console.warn(`[payments] Webhook PayPal: pedido ${orderId} no encontrado`);
+      console.warn('[payments] Webhook PayPal: pedido %s no encontrado', orderId);
       return;
     }
 
@@ -315,7 +315,10 @@ export function createPayPalPaymentUseCases(deps: PayPalPaymentUseCasesDeps) {
 
     if (action === 'refund_canceled') {
       await issuePayPalRefundOrMarkPending(orderId, captureId, 'order_canceled');
-      console.error(`[payments] Pedido cancelado ${orderId} reembolsado (cobro concurrente PayPal)`);
+      console.error(
+        '[payments] Pedido cancelado %s reembolsado (cobro concurrente PayPal)',
+        orderId,
+      );
       return;
     }
 

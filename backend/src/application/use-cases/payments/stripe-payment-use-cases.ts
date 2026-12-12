@@ -85,7 +85,7 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
     if (outcome === 'pending') {
       return { id: orderId, status: 'reembolso_pendiente' as const };
     }
-    console.error(`[payments] Pedido cancelado ${orderId} reembolsado (cobro concurrente)`);
+    console.error('[payments] Pedido cancelado %s reembolsado (cobro concurrente)', orderId);
     return { id: orderId, status: 'reembolsado' as const };
   }
 
@@ -129,7 +129,10 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
       if (action === 'refund') {
         const outcome = await issueRefundOrMarkPending(orderId, paymentIntentId, 'order_canceled');
         if (outcome === 'refunded') {
-          console.error(`[payments] Pedido ${orderId} reembolsado tras cancelación con cobro concurrente`);
+          console.error(
+            '[payments] Pedido %s reembolsado tras cancelación con cobro concurrente',
+            orderId,
+          );
         }
       }
     } catch (err) {
@@ -145,7 +148,7 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
         await stripeGateway.cancelPaymentIntent(paymentIntentId);
       }
     } catch (err) {
-      console.error(`[payments] No se pudo cancelar PI obsoleto ${paymentIntentId}:`, err);
+      console.error('[payments] No se pudo cancelar PI obsoleto %s:', paymentIntentId, err);
     }
   }
 
@@ -205,7 +208,9 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
         await stripeGateway.cancelPaymentIntent(paymentIntent.id);
       } catch (err) {
         console.error(
-          `[payments] PI huérfano ${paymentIntent.id} tras fallo al vincular pedido ${orderId}:`,
+          '[payments] PI huérfano %s tras fallo al vincular pedido %s:',
+          paymentIntent.id,
+          orderId,
           err,
         );
       }
@@ -279,7 +284,7 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
         );
       }
 
-      console.error(`[payments] Pedido ${orderId} reembolsado por stock insuficiente`);
+      console.error('[payments] Pedido %s reembolsado por stock insuficiente', orderId);
       throw new Error('El producto se agotó durante el pago; se ha procesado el reembolso.');
     }
   }
@@ -355,7 +360,7 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
 
     const raw = await orders.getOrderById(orderId);
     if (!raw) {
-      console.warn(`[payments] Webhook: pedido ${orderId} no encontrado`);
+      console.warn('[payments] Webhook: pedido %s no encontrado', orderId);
       return;
     }
 
@@ -402,7 +407,7 @@ export function createStripePaymentUseCases(deps: StripePaymentUseCasesDeps) {
 
     const order = asOrderPaymentRecord(raw);
     if (order.stripePaymentIntentId && paymentIntent.id !== order.stripePaymentIntentId) {
-      console.warn(`[payments] Webhook payment_failed: PI no coincide con pedido ${orderId}`);
+      console.warn('[payments] Webhook payment_failed: PI no coincide con pedido %s', orderId);
       return;
     }
 

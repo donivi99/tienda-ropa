@@ -59,6 +59,15 @@ export function cloudinaryUrl(
 }
 
 export function optimizeImageUrl(url: string, width = 600): string {
-  if (!url.includes('res.cloudinary.com')) return url;
-  return url.replace('/upload/', `/upload/q_auto,w_${width},c_limit/`);
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    const isCloudinaryHost =
+      host === 'res.cloudinary.com' || host.endsWith('.res.cloudinary.com');
+
+    if (!isCloudinaryHost) return url;
+    return url.replace('/upload/', `/upload/q_auto,w_${width},c_limit/`);
+  } catch {
+    return url;
+  }
 }
