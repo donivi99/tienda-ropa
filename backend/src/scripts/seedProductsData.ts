@@ -1,4 +1,4 @@
-import type { ProductInput } from '../types/index.js';
+import type { ProductInput } from '../domain/product/product.js';
 
 function img(query: string, w = 400) {
   return `https://images.unsplash.com/${query}?w=${w}&fit=crop`;

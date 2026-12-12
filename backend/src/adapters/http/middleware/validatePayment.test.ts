@@ -5,7 +5,7 @@ import {
   validatePayPalCapture,
   validatePayPalCreateOrder,
   validatePayPalWebhookHeaders,
-} from '../middleware/validatePayment.js';
+} from './validatePayment.js';
 
 function mockRes() {
   const res = {

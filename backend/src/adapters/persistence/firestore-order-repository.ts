@@ -575,17 +575,16 @@ export function createFirestoreOrderRepository(): OrderRepository {
         db.collection('orders').get(),
       ]);
 
-      const orders = ordersSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const orders = ordersSnap.docs.map((d) => docToOrder(d.id, d.data()));
       const totalRevenue = orders.reduce((sum, o) => {
-        const status = (o as Record<string, unknown>).status as string | undefined;
-        if (!status || !paidStatuses.includes(status as OrderStatus)) return sum;
-        return sum + (((o as Record<string, unknown>).total as number) || 0);
+        if (!paidStatuses.includes(o.status as OrderStatus)) return sum;
+        return sum + (o.total || 0);
       }, 0);
 
       const recentOrders = [...orders]
         .sort((a, b) => {
-          const ta = new Date((a as Record<string, unknown>).createdAt as string || 0).getTime();
-          const tb = new Date((b as Record<string, unknown>).createdAt as string || 0).getTime();
+          const ta = new Date(a.createdAt || 0).getTime();
+          const tb = new Date(b.createdAt || 0).getTime();
           return tb - ta;
         })
         .slice(0, 6);

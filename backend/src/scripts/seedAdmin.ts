@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { getAdminAuth, getAdminDb } from '../config/firebase.js';
+import { getAdminAuth, getAdminDb } from '../adapters/persistence/firebase.js';
 
 const ADMIN_EMAIL = process.env.ADMIN_SEED_EMAIL;
 const ADMIN_PASSWORD = process.env.ADMIN_SEED_PASSWORD;

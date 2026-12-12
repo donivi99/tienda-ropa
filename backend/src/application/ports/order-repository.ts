@@ -56,7 +56,7 @@ export interface CancelOrderResult {
 }
 
 export interface OrderListPage {
-  orders: Array<OrderRecord & Record<string, unknown>>;
+  orders: OrderRecord[];
   nextCursor: string | null;
   hasMore: boolean;
 }
@@ -66,7 +66,7 @@ export interface DashboardStats {
   totalProducts: number;
   totalOrders: number;
   totalRevenue: number;
-  recentOrders: Array<Record<string, unknown> & { id: string }>;
+  recentOrders: OrderRecord[];
 }
 
 export interface OrderRepository {
@@ -81,7 +81,7 @@ export interface OrderRepository {
 
   findById(orderId: string): Promise<OrderRecord | null>;
   findByIdForUser(orderId: string, userId: string): Promise<OrderRecord | null>;
-  findByUserId(userId: string): Promise<Array<OrderRecord & Record<string, unknown>>>;
+  findByUserId(userId: string): Promise<OrderRecord[]>;
 
   updateOrderFields(orderId: string, fields: Record<string, unknown>): Promise<void>;
 
@@ -139,8 +139,8 @@ export interface OrderRepository {
   updateStatus(orderId: string, status: string): Promise<{ id: string; status: string } | null>;
 
   listAll(options?: { limit?: number; cursor?: string }): Promise<OrderListPage>;
-  listPendingRefunds(): Promise<Array<OrderRecord & Record<string, unknown>>>;
+  listPendingRefunds(): Promise<OrderRecord[]>;
   /** Full collection scan for admin user-order stats maps. */
-  listAllRaw(): Promise<Array<OrderRecord & Record<string, unknown>>>;
+  listAllRaw(): Promise<OrderRecord[]>;
   computeDashboardStats(paidStatuses: OrderStatus[]): Promise<DashboardStats>;
 }

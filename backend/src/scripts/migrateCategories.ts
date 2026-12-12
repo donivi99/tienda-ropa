@@ -1,6 +1,9 @@
 import 'dotenv/config';
-import { getAdminDb } from '../config/firebase.js';
-import { needsCategoryMigration, normalizeProductCategory } from '../utils/productCategory.js';
+import { getAdminDb } from '../adapters/persistence/firebase.js';
+import {
+  needsCategoryMigration,
+  normalizeProductCategory,
+} from '../domain/product/product-category.js';
 
 const BATCH_SIZE = 500;
 

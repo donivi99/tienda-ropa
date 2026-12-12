@@ -4,7 +4,7 @@ import { getAdminDb } from './firebase.js';
 
 const COUNTER_DOC = 'counters/products';
 
-async function getMaxProductoIdNumber(): Promise<number> {
+export async function getMaxProductoIdNumber(): Promise<number> {
   const db = getAdminDb();
   const snapshot = await db.collection('products').get();
   let max = 0;
