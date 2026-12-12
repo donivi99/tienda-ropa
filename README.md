@@ -141,7 +141,7 @@ Todos se ejecutan desde la **raíz** del monorepo:
 | `npm run dev` | Frontend (3001) + backend (3000) |
 | `npm run build` | Build producción de frontend y backend |
 | `npm start` | Servidor producción (API + static desde `frontend/dist`) |
-| `npm test` | Tests frontend + backend |
+| `npm test` | Tests frontend + backend (`backend/src/tests`) |
 | `npm run seed:admin` | Crear admin |
 | `npm run seed:products` | Sembrar catálogo |
 | `npm run migrate:categories` | Normalizar categorías legacy en Firestore |
@@ -180,9 +180,39 @@ Variables de entorno en producción:
 |-------|------------|
 | Frontend | React 19, TypeScript, Tailwind 4, Vite, React Router |
 | Pagos | Stripe (tarjeta) + PayPal Checkout (Orders API v2) |
-| Backend | Node.js, Express, TypeScript — [detalle](./backend/README.md) |
+| Backend | Node.js, Express, TypeScript — **ports & adapters** — [detalle](./backend/README.md) |
 | Auth | Firebase Auth |
 | Datos | Firestore (catálogo también leído desde cliente con reglas estrictas) |
+
+## Arquitectura limpia (backend)
+
+El backend sigue **ports and adapters** (hexagonal):
+
+| Capa | Carpeta | Responsabilidad |
+|------|---------|-----------------|
+| **Domain** | `backend/src/domain/` | Reglas puras: precios, stock, transiciones de pedido, políticas de pago y admin |
+| **Application** | `backend/src/application/` | Casos de uso + **ports** (interfaces). Sin Express ni Firebase SDK |
+| **Adapters** | `backend/src/adapters/` | Firestore, Stripe/PayPal, HTTP (rutas/middleware), caché en memoria |
+| **Composition** | `composition-root.ts` + `app-root.ts` | Cablea adapters → use cases → routers |
+
+`index.ts` solo arranca Express y monta los routers del composition root.
+
+Tests de documentación de reglas de negocio:
+
+```bash
+npm test --workspace=tienda-ropa-backend
+# o: cd backend && npm test
+```
+
+Suite en `backend/src/tests/` (por capa: `domain/`, `application/`, `adapters/`) — ~36 tests con nombres legibles.
+
+Build:
+
+```bash
+npm run build
+```
+
+Detalle de capas, scripts y adapters: **[backend/README.md](./backend/README.md)**.
 
 ## Estructura
 
@@ -191,30 +221,27 @@ tienda-ropa/
 ├── frontend/            # Cliente React (Vite)
 │   ├── src/
 │   │   ├── components/
-│   │   ├── pages/       # Home, Checkout, OrderConfirmation, Profile, admin/
-│   │   ├── components/checkout/  # StripeCheckoutPayment, PayPalCheckoutPayment
-│   │   ├── context/     # Auth, Cart
-│   │   ├── types/       # Tipos del cliente
-│   │   └── services/    # api.ts
-│   ├── public/
-│   ├── index.html
-│   ├── vite.config.ts
-│   ├── package.json
-│   └── .env.example     # Variables VITE_*
-├── backend/             # API Express → ver backend/README.md
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── types/
+│   │   └── services/
+│   └── …
+├── backend/             # API Express (clean architecture) → backend/README.md
 │   ├── src/
-│   │   └── types/       # Tipos del servidor
-│   ├── package.json
-│   └── .env.example
-├── package.json         # Orquestador (workspaces + scripts)
-├── .env.example         # Variables VITE_* (raíz; Vite las lee en desarrollo)
-├── firebase.json
+│   │   ├── domain/
+│   │   ├── application/   # ports + use-cases (+ _fakes de test)
+│   │   ├── adapters/      # persistence, payments, http, auth, cache
+│   │   ├── tests/         # suite node:test por capa
+│   │   ├── scripts/       # seeds y migraciones CLI
+│   │   ├── composition-root.ts
+│   │   ├── app-root.ts
+│   │   └── index.ts
+│   └── package.json
+├── package.json
 ├── firestore.rules
 ├── README.md
 └── AGENTS.md
 ```
-
-Los tipos TypeScript viven en cada paquete: `frontend/src/types/` (cliente) y `backend/src/types/` (servidor).
 
 ## API (resumen)
 
@@ -248,7 +275,8 @@ Documentación completa de endpoints, modelo de datos y middleware: **[backend/R
 |------|-----|
 | `main` | Producción. Solo recibe merges estables; es la que debe desplegar el hosting. |
 | `develop` | Integración. Rama base para el trabajo diario. |
-| `feature/*`, `fix/*` | Tareas concretas; se abren desde `develop` y vuelven a `develop` vía PR. |
+| `feature/*`, `fix/*` | Tareas concretas; se abren desde `develop` (o `main` en fixes puntuales) y vuelven vía PR. |
+| `fix/clean-architecture` | Migración ports-and-adapters del backend, limpieza de carpetas legacy y suite de tests documentada. |
 
 ### Flujo de trabajo
 
