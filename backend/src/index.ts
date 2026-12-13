@@ -8,13 +8,20 @@ import { fileURLToPath } from 'url';
 import { getAppRoot } from './app-root.js';
 
 const appRoot = getAppRoot();
+const isVercel = Boolean(process.env.VERCEL);
 
 if (
   process.env.NODE_ENV === 'production' &&
   appRoot.isStripeConfigured() &&
   !process.env.STRIPE_WEBHOOK_SECRET?.trim()
 ) {
-  throw new Error('STRIPE_WEBHOOK_SECRET es obligatorio en producción cuando Stripe está configurado');
+  // On Vercel, allow boot without webhook secret so the API can serve auth/catalog;
+  // Stripe webhook signature verification will still fail until STRIPE_WEBHOOK_SECRET is set.
+  if (isVercel) {
+    console.warn('STRIPE_WEBHOOK_SECRET missing: Stripe webhooks will not verify until configured');
+  } else {
+    throw new Error('STRIPE_WEBHOOK_SECRET es obligatorio en producción cuando Stripe está configurado');
+  }
 }
 
 if (
@@ -22,7 +29,11 @@ if (
   appRoot.isPayPalConfigured() &&
   !process.env.PAYPAL_WEBHOOK_ID?.trim()
 ) {
-  throw new Error('PAYPAL_WEBHOOK_ID es obligatorio en producción cuando PayPal está configurado');
+  if (isVercel) {
+    console.warn('PAYPAL_WEBHOOK_ID missing: PayPal webhooks will not verify until configured');
+  } else {
+    throw new Error('PAYPAL_WEBHOOK_ID es obligatorio en producción cuando PayPal está configurado');
+  }
 }
 
 const app = express();
@@ -102,8 +113,16 @@ app.post(
   appRoot.webhooks.paypal,
 );
 
-app.use(express.json());
-app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
+// JSON for normal routes. Webhooks above use express.raw so Stripe/PayPal get a Buffer.
+// On Vercel, api/index.ts disables the platform body parser so this raw body is preserved.
+app.use(express.json({
+  verify: (req, _res, buf) => {
+    // Keep a copy for any middleware that needs the unmodified payload.
+    (req as express.Request & { rawBody?: Buffer }).rawBody = buf;
+  },
+}));
+// Rate limit is per serverless instance (not global). Acceptable for soft abuse control.
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false }));
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
@@ -116,7 +135,8 @@ app.use('/api/payments', appRoot.routers.payments);
 app.use('/api/admin', appRoot.routers.admin);
 app.use('/api/contact', appRoot.routers.contact);
 
-if (process.env.NODE_ENV === 'production') {
+// Monolithic production (Railway/local) can serve the Vite build; Vercel hosts frontend separately.
+if (process.env.NODE_ENV === 'production' && !isVercel) {
   const frontendDist = path.resolve(__dirname, '../../frontend/dist');
   app.use(express.static(frontendDist));
   app.get('*', (_req, res) => {
@@ -124,8 +144,10 @@ if (process.env.NODE_ENV === 'production') {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
-});
+if (!isVercel) {
+  app.listen(PORT, () => {
+    console.log(`Backend running on http://localhost:${PORT}`);
+  });
+}
 
 export default app;

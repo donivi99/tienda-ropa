@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "build": "npx tsc",
     "start": "node dist/index.js",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
     "seed:products": "tsx src/scripts/seedProducts.ts",
@@ -27,6 +27,7 @@
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/node": "^24.12.3",
+    "@vercel/node": "^40.0.0",
     "tsx": "^4.19.0",
     "typescript": "~6.0.2"
   }

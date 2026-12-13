@@ -5,6 +5,7 @@ interface CacheEntry<T> {
   expiresAt: number;
 }
 
+/** In-process cache only. On Vercel each serverless instance has its own Map (no shared cache). */
 export function createMemoryCacheStore(): CacheStore {
   const store = new Map<string, CacheEntry<unknown>>();
 

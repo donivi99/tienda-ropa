@@ -1,0 +1,5 @@
+src/tests
+src/scripts
+*.test.ts
+.env
+serviceAccountKey.json
