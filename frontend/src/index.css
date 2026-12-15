@@ -1,41 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a0a0a;
-  --color-bg-brown: #4a3d2e;
-  --color-bg-green: #4a6b5a;
-  --color-cream: #f5e6c8;
+  --color-bg-page: #faf9f6;
+  --color-bg-cream: #ede6db;
+  --color-bg-card-media: #f4f1eb;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5e5a54;
+  --color-border-subtle: #e6e0d6;
+  --color-accent-gold: #d4af37;
+  --color-accent-gold-hover: #be9a2c;
+
+  /* Aliases for existing utility usage during migration */
+  --color-bg: #faf9f6;
+  --color-cream: #ede6db;
   --color-gold: #d4af37;
-  --color-gold-dark: #b8962e;
-  --color-text: #f5e6c8;
-  --color-text-muted: #a89a82;
-  --color-border: #2a2520;
-  --color-surface: #141210;
-  --color-surface-hover: #1e1b18;
-  --font-family-heading: 'Fraunces', Georgia, serif;
-  --font-family-body: 'Fraunces', Georgia, serif;
+  --color-gold-dark: #be9a2c;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5e5a54;
+  --color-border: #e6e0d6;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f4f1eb;
+
+  --font-family-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-family-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-page: #faf9f6;
+  --bg-cream: #ede6db;
+  --bg-card-media: #f4f1eb;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5e5a54;
+  --border-subtle: #e6e0d6;
+  --accent-gold: #d4af37;
+  --accent-gold-hover: #be9a2c;
 }
 
 body {
   margin: 0;
   font-family: var(--font-family-body);
-  background-color: var(--color-bg);
-  color: var(--color-cream);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-heading {
   font-family: var(--font-family-heading);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 * {
-  border-color: var(--color-border);
+  border-color: var(--border-subtle);
 }
 
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-bg);
+  background-color: var(--accent-gold);
+  color: var(--text-primary);
 }
 
 .price-range {
@@ -64,7 +90,7 @@ body {
   margin-top: -7px;
   border-radius: 9999px;
   background: #d4af37;
-  border: 2px solid #f5e6c8;
+  border: 2px solid #faf9f6;
   box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
 }
 
@@ -73,6 +99,6 @@ body {
   height: 16px;
   border-radius: 9999px;
   background: #d4af37;
-  border: 2px solid #f5e6c8;
+  border: 2px solid #faf9f6;
   box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
 }

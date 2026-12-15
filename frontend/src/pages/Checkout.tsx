@@ -33,18 +33,18 @@ type PaymentMethodChoice = 'stripe' | 'paypal';
 function PaymentLoadingFallback() {
   return (
     <div className="flex items-center justify-center py-6">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#2a2520] border-t-[#d4af37]" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#E6E0D6] border-t-[#d4af37]" />
     </div>
   );
 }
 
 function IncompleteProfileBanner() {
   return (
-    <div className="rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/10 px-4 py-3 text-sm text-[#f5e6c8]">
+    <div className="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-4 py-3 text-sm text-[#1A1A1A]">
       <p>Completa tus datos de envío en Mi Cuenta para agilizar futuras compras.</p>
       <Link
         to={PROFILE_ROUTES.data}
-        className="mt-2 inline-block font-semibold text-[#d4af37] hover:text-[#f5e6c8] transition-colors"
+        className="mt-2 inline-block font-semibold text-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
       >
         Ir a Mis Datos →
       </Link>
@@ -78,33 +78,33 @@ function StockAdjustmentsBanner({
 
   return (
     <div
-      className="rounded-lg border border-[#d4af37]/40 bg-[#d4af37]/10 px-4 py-3 text-sm text-[#f5e6c8]"
+      className="rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-3 text-sm text-[#1A1A1A]"
       role="status"
     >
-      <p className="font-semibold text-[#d4af37]">
+      <p className="font-semibold text-[#D4AF37]">
         El stock ha cambiado desde que creaste este pedido.
       </p>
       {quantitySummary && quantitySummary.requestedTotal !== quantitySummary.appliedTotal && (
-        <p className="mt-2 text-[#f5e6c8]">
+        <p className="mt-2 text-[#1A1A1A]">
           Vas a comprar{' '}
-          <span className="font-semibold text-[#d4af37]">{quantitySummary.appliedTotal}</span>{' '}
+          <span className="font-semibold text-[#D4AF37]">{quantitySummary.appliedTotal}</span>{' '}
           prenda(s) en lugar de las{' '}
-          <span className="font-semibold text-[#d4af37]">{quantitySummary.requestedTotal}</span>{' '}
+          <span className="font-semibold text-[#D4AF37]">{quantitySummary.requestedTotal}</span>{' '}
           que pediste.
         </p>
       )}
       {adjustments.length > 0 && (
-        <ul className="mt-2 space-y-1 text-[#a89a82]">
+        <ul className="mt-2 space-y-1 text-[#5E5A54]">
           {adjustments.map((adjustment) => (
             <li key={`${adjustment.productId}-${adjustment.selectedSize}`}>
               {adjustment.appliedQuantity === 0 ? (
                 <>
-                  <span className="text-[#f5e6c8]">{adjustment.name}</span> (talla {adjustment.selectedSize}
+                  <span className="text-[#1A1A1A]">{adjustment.name}</span> (talla {adjustment.selectedSize}
                   ): pediste {adjustment.requestedQuantity}, pero ya no queda stock.
                 </>
               ) : (
                 <>
-                  <span className="text-[#f5e6c8]">{adjustment.name}</span> (talla {adjustment.selectedSize}
+                  <span className="text-[#1A1A1A]">{adjustment.name}</span> (talla {adjustment.selectedSize}
                   ): pediste {adjustment.requestedQuantity}, ahora quedan {adjustment.availableQuantity}; hemos
                   actualizado tu pedido a {adjustment.appliedQuantity}.
                 </>
@@ -364,8 +364,8 @@ export default function Checkout() {
   if (!isResumeMode && items.length === 0 && step !== 'payment') {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4 text-[#f5e6c8]">Tu carrito está vacío</h2>
-        <button onClick={() => navigate('/')} className="text-[#d4af37] underline">
+        <h2 className="text-2xl font-bold mb-4 text-[#1A1A1A]">Tu carrito está vacío</h2>
+        <button onClick={() => navigate('/')} className="text-[#D4AF37] underline">
           Volver al catálogo
         </button>
       </div>
@@ -375,23 +375,23 @@ export default function Checkout() {
   if (isResumeMode && resumeLoading) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
-        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#2a2520] border-t-[#d4af37]" />
-        <p className="text-[#a89a82]">Preparando tu pago pendiente…</p>
+        <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#E6E0D6] border-t-[#d4af37]" />
+        <p className="text-[#5E5A54]">Preparando tu pago pendiente…</p>
       </div>
     );
   }
 
   const inputClass =
-    'w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-2 text-[#f5e6c8] placeholder-[#a89a82] focus:ring-2 focus:ring-[#d4af37] focus:outline-none';
+    'w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-2 text-[#1A1A1A] placeholder-[#a89a82] focus:ring-2 focus:ring-[#d4af37] focus:outline-none';
 
   return (
     <div className="max-w-lg mx-auto px-4 py-8">
-      <h2 className="font-heading text-2xl font-bold mb-6 text-[#f5e6c8] uppercase tracking-wider">
+      <h2 className="font-heading text-2xl font-bold mb-6 text-[#1A1A1A] uppercase tracking-wider">
         {isResumeMode ? 'Completar pago' : 'Checkout'}
       </h2>
 
       {isResumeMode && (
-        <p className="mb-4 text-sm text-[#a89a82]">
+        <p className="mb-4 text-sm text-[#5E5A54]">
           Estás terminando un pedido pendiente de pago. Los importes se calculan en el servidor.
         </p>
       )}
@@ -404,30 +404,30 @@ export default function Checkout() {
             key={`${item.productId}-${item.selectedSize}-${item.selectedColor}`}
             className="flex justify-between text-sm"
           >
-            <span className="text-[#a89a82]">
+            <span className="text-[#5E5A54]">
               {item.name} ({item.selectedSize}/{item.selectedColor}) x{item.quantity}
             </span>
-            <span className="font-medium text-[#f5e6c8]">
+            <span className="font-medium text-[#1A1A1A]">
               €{(item.price * item.quantity).toFixed(2)}
             </span>
           </div>
         ))}
       </div>
 
-      <div className="border-t border-[#2a2520] pt-4 mb-6 space-y-2">
+      <div className="border-t border-[#E6E0D6] pt-4 mb-6 space-y-2">
         <div className="flex justify-between text-sm">
-          <span className="text-[#a89a82]">Subtotal</span>
-          <span className="text-[#f5e6c8]">€{displaySubtotal.toFixed(2)}</span>
+          <span className="text-[#5E5A54]">Subtotal</span>
+          <span className="text-[#1A1A1A]">€{displaySubtotal.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-sm">
-          <span className="text-[#a89a82]">Envío (España peninsular)</span>
-          <span className="text-[#f5e6c8]">
+          <span className="text-[#5E5A54]">Envío (España peninsular)</span>
+          <span className="text-[#1A1A1A]">
             €{(isResumeMode || deliveryMethod ? displayShippingFee : 0).toFixed(2)}
           </span>
         </div>
-        <div className="border-t border-[#2a2520] pt-2 flex justify-between font-bold text-lg">
-          <span className="text-[#f5e6c8]">Total</span>
-          <span className="text-[#d4af37]">€{displayTotal.toFixed(2)}</span>
+        <div className="border-t border-[#E6E0D6] pt-2 flex justify-between font-bold text-lg">
+          <span className="text-[#1A1A1A]">Total</span>
+          <span className="text-[#D4AF37]">€{displayTotal.toFixed(2)}</span>
         </div>
       </div>
 
@@ -435,21 +435,21 @@ export default function Checkout() {
         <div className="space-y-4">
           {profileIncomplete && <IncompleteProfileBanner />}
 
-          <h3 className="text-lg font-semibold text-[#f5e6c8]">Método de entrega</h3>
+          <h3 className="text-lg font-semibold text-[#1A1A1A]">Método de entrega</h3>
           <button
             type="button"
             onClick={handleSelectMethod}
-            className="w-full border border-[#2a2520] bg-[#1e1b18] rounded-lg p-4 text-left hover:border-[#d4af37] transition-colors"
+            className="w-full border border-[#E6E0D6] bg-[#F4F1EB] rounded-lg p-4 text-left hover:border-[#D4AF37] transition-colors"
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-[#f5e6c8]">Envío a domicilio</p>
-                <p className="text-sm text-[#a89a82]">España peninsular · {SHIPPING_FEE.toFixed(2)}€</p>
+                <p className="font-medium text-[#1A1A1A]">Envío a domicilio</p>
+                <p className="text-sm text-[#5E5A54]">España peninsular · {SHIPPING_FEE.toFixed(2)}€</p>
               </div>
-              <span className="text-[#d4af37] text-xl">→</span>
+              <span className="text-[#D4AF37] text-xl">→</span>
             </div>
           </button>
-          <p className="text-xs text-[#a89a82]">Solo envíos dentro de España</p>
+          <p className="text-xs text-[#5E5A54]">Solo envíos dentro de España</p>
         </div>
       )}
 
@@ -458,16 +458,16 @@ export default function Checkout() {
           <button
             type="button"
             onClick={() => setStep('method')}
-            className="text-sm text-[#a89a82] hover:text-[#d4af37] transition-colors"
+            className="text-sm text-[#5E5A54] hover:text-[#D4AF37] transition-colors"
           >
             ← Cambiar método de entrega
           </button>
 
           {profileIncomplete && <IncompleteProfileBanner />}
 
-          <p className="text-xs text-[#a89a82]">
+          <p className="text-xs text-[#5E5A54]">
             Los datos se rellenan desde{' '}
-            <Link to={PROFILE_ROUTES.data} className="text-[#d4af37] hover:text-[#f5e6c8] transition-colors">
+            <Link to={PROFILE_ROUTES.data} className="text-[#D4AF37] hover:text-[#1A1A1A] transition-colors">
               Mis Datos
             </Link>
             {' '}y se guardarán al confirmar la compra.
@@ -497,14 +497,14 @@ export default function Checkout() {
             inputClass={inputClass}
           />
 
-          <p className="text-xs text-[#a89a82]">País: España (peninsular)</p>
+          <p className="text-xs text-[#5E5A54]">País: España (peninsular)</p>
 
           {error && <p className="text-red-400 text-sm">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#d4af37] text-[#0a0a0a] py-3 rounded-lg font-bold hover:bg-[#b8962e] disabled:opacity-50 transition-colors uppercase tracking-wider"
+            className="w-full bg-[#D4AF37] text-[#1A1A1A] py-3 rounded-lg font-bold hover:bg-[#BE9A2C] disabled:opacity-50 transition-colors uppercase tracking-wider"
           >
             {loading ? 'Creando pedido...' : 'Continuar al pago'}
           </button>
@@ -520,7 +520,7 @@ export default function Checkout() {
                 resetPaymentSession();
                 setStep('address');
               }}
-              className="text-sm text-[#a89a82] hover:text-[#d4af37] transition-colors"
+              className="text-sm text-[#5E5A54] hover:text-[#D4AF37] transition-colors"
             >
               ← Volver a dirección de envío
             </button>
@@ -529,7 +529,7 @@ export default function Checkout() {
           {isResumeMode && (
             <Link
               to={PROFILE_ROUTES.orderDetail(resumeOrderId!)}
-              className="text-sm text-[#a89a82] hover:text-[#d4af37] transition-colors"
+              className="text-sm text-[#5E5A54] hover:text-[#D4AF37] transition-colors"
             >
               ← Volver a Mis pedidos
             </Link>
@@ -540,7 +540,7 @@ export default function Checkout() {
               <p className="text-red-400 text-sm">{error}</p>
               <Link
                 to={PROFILE_ROUTES.orders}
-                className="inline-block text-sm text-[#d4af37] hover:text-[#f5e6c8] transition-colors"
+                className="inline-block text-sm text-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
               >
                 Ir a Mis pedidos
               </Link>
@@ -555,7 +555,7 @@ export default function Checkout() {
 
           {createdOrder && orderSynced && availablePaymentMethods.length > 0 && (
             <>
-              <h3 className="text-lg font-semibold text-[#f5e6c8]">Método de pago</h3>
+              <h3 className="text-lg font-semibold text-[#1A1A1A]">Método de pago</h3>
 
               <div className="grid grid-cols-2 gap-3">
                 {stripeConfigured ? (
@@ -565,20 +565,20 @@ export default function Checkout() {
                     onClick={() => void startPaymentForMethod('stripe')}
                     className={`col-start-1 rounded-lg border p-4 text-left transition-colors ${
                       paymentMethod === 'stripe'
-                        ? 'border-[#d4af37] bg-[#d4af37]/10'
-                        : 'border-[#2a2520] bg-[#1e1b18] hover:border-[#d4af37]/60'
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/10'
+                        : 'border-[#E6E0D6] bg-[#F4F1EB] hover:border-[#D4AF37]/60'
                     }`}
                   >
-                    <p className="font-medium text-[#f5e6c8]">Tarjeta</p>
-                    <p className="text-xs text-[#a89a82]">Visa, Mastercard, etc.</p>
+                    <p className="font-medium text-[#1A1A1A]">Tarjeta</p>
+                    <p className="text-xs text-[#5E5A54]">Visa, Mastercard, etc.</p>
                   </button>
                 ) : (
                   <div
-                    className="col-start-1 rounded-lg border border-[#2a2520] bg-[#1e1b18]/50 p-4 opacity-50"
+                    className="col-start-1 rounded-lg border border-[#E6E0D6] bg-[#F4F1EB]/50 p-4 opacity-50"
                     aria-hidden
                   >
-                    <p className="font-medium text-[#f5e6c8]">Tarjeta</p>
-                    <p className="text-xs text-[#a89a82]">No disponible</p>
+                    <p className="font-medium text-[#1A1A1A]">Tarjeta</p>
+                    <p className="text-xs text-[#5E5A54]">No disponible</p>
                   </div>
                 )}
 
@@ -588,12 +588,12 @@ export default function Checkout() {
                   onClick={() => void startPaymentForMethod('paypal')}
                   className={`col-start-2 rounded-lg border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     paymentMethod === 'paypal'
-                      ? 'border-[#d4af37] bg-[#d4af37]/10'
-                      : 'border-[#2a2520] bg-[#1e1b18] hover:border-[#d4af37]/60'
+                      ? 'border-[#D4AF37] bg-[#D4AF37]/10'
+                      : 'border-[#E6E0D6] bg-[#F4F1EB] hover:border-[#D4AF37]/60'
                   }`}
                 >
-                  <p className="font-medium text-[#f5e6c8]">PayPal</p>
-                  <p className="text-xs text-[#a89a82]">
+                  <p className="font-medium text-[#1A1A1A]">PayPal</p>
+                  <p className="text-xs text-[#5E5A54]">
                     {paypalConfigured
                       ? 'Cuenta PayPal o tarjeta vía PayPal'
                       : 'No disponible'}

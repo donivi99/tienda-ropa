@@ -27,9 +27,9 @@ export default function ProductTrustBadges() {
       {TRUST_ITEMS.map((item) => (
         <li
           key={item.label}
-          className="flex items-center gap-2 rounded-xl border border-[#2a2520] bg-[#141210] px-3 py-2.5 text-[0.65rem] uppercase tracking-wider text-[#a89a82]"
+          className="flex items-center gap-2 rounded-xl border border-[#E6E0D6] bg-[#FFFFFF] px-3 py-2.5 text-[0.65rem] uppercase tracking-wider text-[#5E5A54]"
         >
-          <svg className="h-4 w-4 shrink-0 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+          <svg className="h-4 w-4 shrink-0 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             {item.icon}
           </svg>
           {item.label}

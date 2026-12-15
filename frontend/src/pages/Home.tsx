@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
 import { getFirebaseDb } from '../config/firebase';
 import type { Product } from '../types';
 import ProductGrid from '../components/ProductGrid';
-import { isProductActive } from '../utils/productFilters';
+import { hasActiveDiscount, isProductActive, normalizeProductCategory } from '../utils/productFilters';
 
 export default function Home() {
   return <HomeLanding />;
@@ -12,15 +12,43 @@ export default function Home() {
 
 const FEATURED_LIMIT = 8;
 
+const HERO_SLIDES = [
+  {
+    src: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=80',
+    alt: 'Modelo con trench beige frente a arquitectura clásica',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80',
+    alt: 'Editorial de moda en tonos neutros',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80',
+    alt: 'Colección contemporánea en estilos atemporales',
+  },
+];
+
+type QuickFilter = 'todo' | 'camisetas' | 'pantalones' | 'destacados';
+
+const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
+  { id: 'todo', label: 'Todo' },
+  { id: 'camisetas', label: 'Camisetas' },
+  { id: 'pantalones', label: 'Pantalones' },
+  { id: 'destacados', label: 'Destacados' },
+];
+
 function HomeLanding() {
   const [featured, setFeatured] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState<QuickFilter>('todo');
+  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
         const db = getFirebaseDb();
-        const snapshot = await getDocs(query(collection(db, 'products'), orderBy('price', 'asc'), limit(FEATURED_LIMIT * 3)));
+        const snapshot = await getDocs(
+          query(collection(db, 'products'), orderBy('price', 'asc'), limit(FEATURED_LIMIT * 3))
+        );
         const active = snapshot.docs
           .map((doc) => ({ id: doc.id, ...doc.data() }) as Product)
           .filter(isProductActive)
@@ -35,212 +63,120 @@ function HomeLanding() {
     fetchFeatured();
   }, []);
 
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const filteredProducts = useMemo(() => {
+    if (activeFilter === 'todo') return featured;
+    if (activeFilter === 'destacados') return featured.filter((p) => hasActiveDiscount(p));
+    return featured.filter((p) => normalizeProductCategory(p.category) === activeFilter);
+  }, [featured, activeFilter]);
+
   return (
     <>
-      <section className="relative h-[85vh] min-h-[600px] overflow-hidden bg-[#0a0a0a]">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/40 z-10" />
-        <div className="absolute right-0 top-0 h-full w-full bg-[radial-gradient(ellipse_at_right,_rgba(212,175,55,0.08)_0%,_transparent_60%)]" />
-
-        <div className="relative z-20 mx-auto flex h-full max-w-[1600px] items-center px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-          <div className="max-w-2xl space-y-8">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#d4af37]/25 bg-[#d4af37]/8 px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.34em] text-[#d4af37] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d4af37]" />
-              Nueva Colección 2026
-            </div>
-
-            <h1 className="font-heading text-5xl font-semibold leading-[1.05] text-[#f5e6c8] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-              Moda con<br />
-              <span className="text-[#d4af37]">carácter</span>,<br />
-              sin ruido.
+      {/* Hero split editorial 50/50 */}
+      <section className="mx-auto max-w-7xl px-6 pt-6 md:pt-8">
+        <div className="grid grid-cols-1 overflow-hidden md:grid-cols-2 md:h-[480px] lg:h-[520px]">
+          <div className="flex flex-col justify-center bg-[#EDE6DB] p-10 lg:p-16">
+            <span className="inline-flex w-fit rounded-[4px] bg-[#D4AF37] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#1A1A1A]">
+              Nueva colección
+            </span>
+            <h1 className="font-heading mt-4 text-4xl text-[#1A1A1A] lg:text-5xl">
+              Elegancia en tonos neutros
             </h1>
-
-            <p className="max-w-md text-base leading-7 text-[#a89a82] sm:text-lg">
-              Prendas seleccionadas para personas que saben lo que quieren vestir. Calidad, diseño y estilo en cada pieza.
+            <p className="mt-3 text-sm text-[#5E5A54] lg:text-base">
+              Prendas atemporales de diseño contemporáneo
             </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                to="/categoria-mujer"
-                className="rounded-full bg-[#d4af37] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-[#0a0a0a] transition-all hover:bg-[#c9a432] hover:shadow-[0_0_40px_rgba(212,175,55,0.25)]"
-              >
-                Explorar Mujer
-              </Link>
-              <Link
-                to="/categoria-hombre"
-                className="rounded-full border border-[#f5e6c8]/20 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-[#f5e6c8] transition-all hover:border-[#d4af37] hover:text-[#d4af37]"
-              >
-                Explorar Hombre
-              </Link>
-            </div>
+            <Link
+              to="/categoria-mujer"
+              className="mt-7 inline-flex w-fit rounded-[4px] bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#1A1A1A] transition-colors hover:bg-[#BE9A2C]"
+            >
+              Ver colección
+            </Link>
           </div>
-        </div>
 
-        <div className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 animate-bounce">
-          <div className="flex flex-col items-center gap-2 text-[0.6rem] uppercase tracking-[0.3em] text-[#a89a82]">
-            <span>Scroll</span>
-            <div className="h-10 w-px bg-gradient-to-b from-[#d4af37] to-transparent" />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="grid gap-5 lg:grid-cols-2">
-          <Link
-            to="/categoria-mujer"
-            className="group relative overflow-hidden rounded-[2rem] border border-white/8 bg-[#141210] transition-all duration-500 hover:border-[#d4af37]/30"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#d4af37]/8 via-transparent to-[#f5e6c8]/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative flex min-h-[340px] flex-col justify-between p-8 lg:min-h-[420px] lg:p-10">
-              <div>
-                <span className="inline-block rounded-full border border-[#d4af37]/20 bg-[#141210]/80 px-3 py-1 text-[0.62rem] uppercase tracking-[0.3em] text-[#d4af37]">
-                  Colección
-                </span>
-              </div>
-              <div>
-                <h2 className="font-heading text-4xl font-semibold text-[#f5e6c8] sm:text-5xl lg:text-6xl">
-                  Mujer
-                </h2>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-[#a89a82]">
-                  Siluetas elegantes, tejidos selectos y una estética que habla por sí sola.
-                </p>
-                <div className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#d4af37] transition-all group-hover:gap-3">
-                  Descubrir
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            to="/categoria-hombre"
-            className="group relative overflow-hidden rounded-[2rem] border border-white/8 bg-[#141210] transition-all duration-500 hover:border-[#d4af37]/30"
-          >
-            <div className="absolute inset-0 bg-gradient-to-bl from-[#d4af37]/8 via-transparent to-[#a89a82]/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative flex min-h-[340px] flex-col justify-between p-8 lg:min-h-[420px] lg:p-10">
-              <div>
-                <span className="inline-block rounded-full border border-[#d4af37]/20 bg-[#141210]/80 px-3 py-1 text-[0.62rem] uppercase tracking-[0.3em] text-[#d4af37]">
-                  Colección
-                </span>
-              </div>
-              <div>
-                <h2 className="font-heading text-4xl font-semibold text-[#f5e6c8] sm:text-5xl lg:text-6xl">
-                  Hombre
-                </h2>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-[#a89a82]">
-                  Estilo sobrio, prendas versátiles y una propuesta visual limpia y premium.
-                </p>
-                <div className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#d4af37] transition-all group-hover:gap-3">
-                  Descubrir
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </div>
-              </div>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="rounded-[2rem] border border-white/8 bg-gradient-to-r from-[#141210] via-[#1a1714] to-[#141210] px-8 py-12 sm:px-12 lg:px-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="space-y-3">
-              <p className="text-[0.65rem] uppercase tracking-[0.34em] text-[#d4af37]">Por qué elegirnos</p>
-              <h2 className="font-heading text-2xl font-semibold text-[#f5e6c8] sm:text-3xl">
-                Hecho para durar
-              </h2>
-            </div>
-
-            <div className="hidden h-16 w-px bg-[#2a2520] lg:block" />
-
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-4">
-              {[
-                { num: '160+', label: 'Productos' },
-                { num: '5k+', label: 'Clientes' },
-                { num: '4.9', label: 'Valoración' },
-                { num: '48h', label: 'Envío' },
-              ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <p className="text-2xl font-semibold text-[#d4af37] sm:text-3xl">{s.num}</p>
-                  <p className="mt-1 text-[0.62rem] uppercase tracking-[0.28em] text-[#a89a82]">{s.label}</p>
-                </div>
+          <div className="relative min-h-[320px] md:min-h-0">
+            {HERO_SLIDES.map((item, index) => (
+              <img
+                key={item.src}
+                src={item.src}
+                alt={item.alt}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  index === slide ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+              {HERO_SLIDES.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`Ir a diapositiva ${index + 1}`}
+                  onClick={() => setSlide(index)}
+                  className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                    index === slide ? 'bg-[#FAF9F6]' : 'bg-[#FAF9F6]/45'
+                  }`}
+                />
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="flex items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-[0.65rem] uppercase tracking-[0.34em] text-[#d4af37]">Selección</p>
-            <h2 className="font-heading mt-2 text-3xl font-semibold text-[#f5e6c8] sm:text-4xl">
-              Lo más vendido
-            </h2>
-          </div>
-          <Link
-            to="/categoria-destacados"
-            className="hidden items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#a89a82] transition-colors hover:text-[#d4af37] sm:inline-flex"
-          >
-            Ver todo
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-          </Link>
+      {/* Quick filters */}
+      <div className="mx-auto max-w-7xl px-6 pb-5 pt-8">
+        <div className="flex flex-wrap items-center gap-6" role="tablist" aria-label="Filtros rápidos">
+          {QUICK_FILTERS.map((filter) => {
+            const active = activeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveFilter(filter.id)}
+                className={`pb-1 text-sm transition-colors ${
+                  active
+                    ? 'border-b-2 border-[#1A1A1A] font-medium text-[#1A1A1A]'
+                    : 'border-b-2 border-transparent text-[#5E5A54] hover:text-[#1A1A1A]'
+                }`}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
         </div>
+      </div>
 
+      {/* Product grid */}
+      <section className="mx-auto max-w-7xl px-6 pb-4">
         {loading ? (
           <div className="py-20 text-center">
-            <div className="inline-block h-10 w-10 animate-spin rounded-full border-4 border-[#2a2520] border-t-[#d4af37]" />
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-2 border-[#E6E0D6] border-t-[#D4AF37]" />
           </div>
         ) : (
-          <ProductGrid products={featured} />
+          <ProductGrid products={filteredProducts} />
         )}
-
-        <div className="mt-10 text-center sm:hidden">
-          <Link
-            to="/categoria-destacados"
-            className="inline-flex items-center gap-2 rounded-full border border-[#2a2520] px-6 py-3 text-xs uppercase tracking-[0.26em] text-[#a89a82] transition-colors hover:border-[#d4af37] hover:text-[#d4af37]"
-          >
-            Ver todos los productos
-          </Link>
-        </div>
       </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 pb-20 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="overflow-hidden rounded-[2rem] border border-white/8 bg-[#11100e]">
-          <div className="grid lg:grid-cols-2">
-            <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
-              <p className="text-[0.65rem] uppercase tracking-[0.34em] text-[#d4af37]">Edición limitada</p>
-              <h2 className="font-heading mt-4 text-3xl font-semibold text-[#f5e6c8] sm:text-4xl">
-                Essentials de temporada
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-7 text-[#a89a82]">
-                Prendas básicas elevadas con tejidos premium y acabados que marcan la diferencia. Piezas que no pasan de moda y que combinan con todo.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  to="/categoria-mujer"
-                  className="rounded-full bg-[#d4af37] px-7 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#0a0a0a] transition-all hover:bg-[#c9a432]"
-                >
-                  Mujer
-                </Link>
-                <Link
-                  to="/categoria-hombre"
-                  className="rounded-full border border-[#f5e6c8]/20 px-7 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#f5e6c8] transition-all hover:border-[#d4af37] hover:text-[#d4af37]"
-                >
-                  Hombre
-                </Link>
-              </div>
-            </div>
-            <div className="relative min-h-[300px] bg-gradient-to-br from-[#d4af37]/10 via-[#141210] to-[#f5e6c8]/5 lg:min-h-[400px]">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <p className="font-heading text-6xl font-semibold text-[#d4af37]/20">TR</p>
-                  <p className="mt-2 text-[0.6rem] uppercase tracking-[0.4em] text-[#a89a82]/40">tiendaRopa</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Free shipping strip */}
+      <div className="py-8 text-center">
+        <p className="inline-flex items-center gap-2 text-xs text-[#5E5A54]">
+          <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m0 0V8.625c0-.621.504-1.125 1.125-1.125H9.75v6.75M3.375 14.25h5.625m0 0h6.375m0 0V7.5c0-.621.504-1.125 1.125-1.125h2.25c.357 0 .688.169.895.45l2.4 3.2c.17.227.255.5.255.787v2.313c0 .621-.504 1.125-1.125 1.125H18m0 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0"
+            />
+          </svg>
+          Envío gratuito en pedidos superiores a 60 €
+        </p>
+      </div>
     </>
   );
 }

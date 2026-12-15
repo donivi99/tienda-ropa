@@ -38,16 +38,16 @@ function CollapsibleSection({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="border-b border-white/6 py-5 last:border-b-0">
+    <section className="border-b border-[#E6E0D6] py-5 last:border-b-0">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between text-left group/section"
+        className="group/section flex w-full items-center justify-between text-left"
       >
-        <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-[#f5e6c8] group-hover/section:text-[#d4af37] transition-colors">
+        <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-[#1A1A1A] transition-colors group-hover/section:text-[#D4AF37]">
           {title}
         </h3>
         <span
-          className={`text-lg leading-none text-[#a89a82] transition-transform duration-300 ${
+          className={`text-lg leading-none text-[#5E5A54] transition-transform duration-300 ${
             open ? 'rotate-0' : '-rotate-45'
           }`}
         >
@@ -152,20 +152,17 @@ export default function FilterSidebar({
   }, [dragging, filters, normalizedMax, normalizedMin, onFilterChange, priceStats.max, priceStats.min, valueFromClientX]);
 
   return (
-    <aside className="w-full shrink-0 lg:w-[360px] xl:w-[390px]">
-      <div className="sticky top-24 rounded-[1.75rem] border border-white/8 bg-[#12100e]/95 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl">
-        {/* Header */}
-        <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/8 pb-4">
+    <aside className="w-full shrink-0 lg:w-[280px] xl:w-[300px]">
+      <div className="sticky top-24 rounded-lg border border-[#E6E0D6] bg-[#FFFFFF] p-5">
+        <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#E6E0D6] pb-4">
           <div>
-            <p className="text-[0.7rem] uppercase tracking-[0.34em] text-[#d4af37]">
-              Filtros
-            </p>
-            <h2 className="mt-2 text-lg font-semibold text-[#f5e6c8]">Refinar colección</h2>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-[#D4AF37]">Filtros</p>
+            <h2 className="mt-2 text-base font-semibold text-[#1A1A1A]">Refinar colección</h2>
           </div>
           {activeFiltersCount > 0 && (
             <button
               onClick={onReset}
-              className="rounded-full border border-[#d4af37]/30 bg-[#d4af37]/8 px-3 py-1 text-xs uppercase tracking-[0.22em] text-[#d4af37] transition-all hover:bg-[#d4af37]/15"
+              className="rounded-[4px] border border-[#E6E0D6] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#5E5A54] transition-colors hover:border-[#D4AF37] hover:text-[#1A1A1A]"
             >
               Limpiar ({activeFiltersCount})
             </button>
@@ -279,8 +276,8 @@ export default function FilterSidebar({
                   onClick={() => toggleArrayFilter('prenda', value)}
                   className={`rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-200 ${
                     active
-                      ? 'bg-[#d4af37] text-[#0a0a0a] shadow-[0_0_20px_rgba(212,175,55,0.2)]'
-                      : 'border border-[#2a2520] text-[#a89a82] hover:border-[#d4af37]/50 hover:text-[#f5e6c8]'
+                      ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                      : 'border border-[#E6E0D6] text-[#5E5A54] hover:border-[#D4AF37]/50 hover:text-[#1A1A1A]'
                   }`}
                 >
                   {label}
@@ -301,8 +298,8 @@ export default function FilterSidebar({
                   onClick={() => toggleArrayFilter('tipo', tipo)}
                   className={`rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-200 ${
                     active
-                      ? 'bg-[#d4af37] text-[#0a0a0a] shadow-[0_0_20px_rgba(212,175,55,0.2)]'
-                      : 'border border-[#2a2520] text-[#a89a82] hover:border-[#d4af37]/50 hover:text-[#f5e6c8]'
+                      ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                      : 'border border-[#E6E0D6] text-[#5E5A54] hover:border-[#D4AF37]/50 hover:text-[#1A1A1A]'
                   }`}
                 >
                   {tipoLabels[tipo] || tipo}
@@ -324,7 +321,7 @@ export default function FilterSidebar({
                   className={`flex h-10 items-center justify-center rounded-lg text-xs font-medium tracking-wider transition-all duration-200 ${
                     active
                       ? 'border-2 border-[#d4af37] bg-[#d4af37]/8 text-[#d4af37] shadow-[0_0_16px_rgba(212,175,55,0.15)]'
-                      : 'border border-[#2a2520] text-[#a89a82] hover:border-[#d4af37]/40 hover:text-[#f5e6c8]'
+                      : 'border border-[#E6E0D6] text-[#5E5A54] hover:border-[#D4AF37]/40 hover:text-[#1A1A1A]'
                   }`}
                 >
                   {size}
@@ -341,8 +338,8 @@ export default function FilterSidebar({
             onClick={() => onFilterChange({ ...filters, soloDescuento: !filters.soloDescuento })}
             className={`rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-200 ${
               filters.soloDescuento
-                ? 'bg-[#d4af37] text-[#0a0a0a] shadow-[0_0_20px_rgba(212,175,55,0.2)]'
-                : 'border border-[#2a2520] text-[#a89a82] hover:border-[#d4af37]/50 hover:text-[#f5e6c8]'
+                ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                : 'border border-[#E6E0D6] text-[#5E5A54] hover:border-[#D4AF37]/50 hover:text-[#1A1A1A]'
             }`}
           >
             Solo con descuento
@@ -360,12 +357,12 @@ export default function FilterSidebar({
                   onClick={() => toggleArrayFilter('colors', c.key)}
                   className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all border ${
                     active
-                      ? 'border-[#d4af37] bg-[#d4af37]/20 text-[#f5e6c8] shadow-[0_0_12px_rgba(212,175,55,0.25)]'
-                      : 'border-[#2a2520] bg-[#1e1b18] text-[#a89a82] hover:border-[#d4af37]/50'
+                      ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#1A1A1A]'
+                      : 'border-[#E6E0D6] bg-[#FAF9F6] text-[#5E5A54] hover:border-[#D4AF37]/50'
                   }`}
                 >
                   <span
-                    className="h-3 w-3 rounded-full border border-[#2a2520] shrink-0"
+                    className="h-3 w-3 rounded-full border border-[#E6E0D6] shrink-0"
                     style={{ backgroundColor: c.hex }}
                   />
                   {c.label}
@@ -378,41 +375,45 @@ export default function FilterSidebar({
         {/* Precio - Slider */}
         <CollapsibleSection title="Precio">
           <div className="space-y-4 pt-1">
-            <div className="flex items-center justify-between text-xs text-[#a89a82]">
-              <span className="font-medium text-[#f5e6c8]">{normalizedMin}€</span>
+            <div className="flex items-center justify-between text-xs text-[#5E5A54]">
+              <span className="font-medium text-[#1A1A1A]">{normalizedMin}€</span>
               <span className="text-[0.6rem] uppercase tracking-wider">—</span>
-              <span className="font-medium text-[#f5e6c8]">{normalizedMax}€</span>
+              <span className="font-medium text-[#1A1A1A]">{normalizedMax}€</span>
             </div>
 
             <div className="px-[10px]">
-              <div ref={trackRef} className="relative h-8 select-none touch-none">
-                <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#2a2520]" />
+              <div ref={trackRef} className="relative h-8 touch-none select-none">
+                <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#E6E0D6]" />
                 <div
-                  className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#a8841f] via-[#d4af37] to-[#f5e6c8]"
+                  className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#D4AF37]"
                   style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
                 />
                 <button
                   type="button"
                   aria-label="Precio mínimo"
-                  className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f5e6c8]/60 bg-[#d4af37] shadow-[0_0_0_4px_rgba(212,175,55,0.12)] transition-shadow hover:shadow-[0_0_0_6px_rgba(212,175,55,0.2)] touch-none z-10"
+                  className="absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-[#FFFFFF] bg-[#D4AF37]"
                   style={{ left: `${leftPct}%` }}
-                  onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging('min'); }}
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    setDragging('min');
+                  }}
                 />
                 <button
                   type="button"
                   aria-label="Precio máximo"
-                  className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f5e6c8]/60 bg-[#d4af37] shadow-[0_0_0_4px_rgba(212,175,55,0.12)] transition-shadow hover:shadow-[0_0_0_6px_rgba(212,175,55,0.2)] touch-none z-10"
+                  className="absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-[#FFFFFF] bg-[#D4AF37]"
                   style={{ left: `${100 - rightPct}%` }}
-                  onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging('max'); }}
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    setDragging('max');
+                  }}
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#5f574d]">
-                  €
-                </span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#5E5A54]">€</span>
                 <input
                   type="number"
                   value={normalizedMin}
@@ -421,14 +422,12 @@ export default function FilterSidebar({
                     if (val <= normalizedMax)
                       onFilterChange({ ...filters, priceRange: [val, normalizedMax] });
                   }}
-                  className="w-full rounded-xl border border-[#2a2520] bg-[#141210] py-2 pl-7 pr-3 text-sm text-[#f5e6c8] outline-none transition-colors placeholder:text-[#5f574d] focus:border-[#d4af37]"
+                  className="w-full rounded-[4px] border border-[#E6E0D6] bg-[#FAF9F6] py-2 pl-7 pr-3 text-sm text-[#1A1A1A] outline-none transition-colors placeholder:text-[#5E5A54] focus:border-[#D4AF37]"
                   placeholder="Mín"
                 />
               </div>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#5f574d]">
-                  €
-                </span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#5E5A54]">€</span>
                 <input
                   type="number"
                   value={normalizedMax}
@@ -437,7 +436,7 @@ export default function FilterSidebar({
                     if (val >= normalizedMin)
                       onFilterChange({ ...filters, priceRange: [normalizedMin, val] });
                   }}
-                  className="w-full rounded-xl border border-[#2a2520] bg-[#141210] py-2 pl-7 pr-3 text-sm text-[#f5e6c8] outline-none transition-colors placeholder:text-[#5f574d] focus:border-[#d4af37]"
+                  className="w-full rounded-[4px] border border-[#E6E0D6] bg-[#FAF9F6] py-2 pl-7 pr-3 text-sm text-[#1A1A1A] outline-none transition-colors placeholder:text-[#5E5A54] focus:border-[#D4AF37]"
                   placeholder="Máx"
                 />
               </div>

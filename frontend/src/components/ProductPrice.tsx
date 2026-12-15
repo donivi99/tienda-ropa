@@ -22,12 +22,12 @@ export function DiscountBadge({
 }) {
   const styles =
     variant === 'solid'
-      ? 'border border-[#d4af37]/80 bg-[#0a0a0a] text-[#d4af37] shadow-[0_4px_20px_rgba(0,0,0,0.55)] ring-1 ring-black/40'
-      : 'border border-[#d4af37]/35 bg-[#141210] text-[#d4af37]';
+      ? 'border border-[#D4AF37] bg-[#D4AF37] text-[#1A1A1A]'
+      : 'border border-[#E6E0D6] bg-[#FFFFFF] text-[#1A1A1A]';
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.24em] backdrop-blur-sm ${styles} ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-[3px] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-widest ${styles} ${className}`}
     >
       −{percent}%
     </span>
@@ -46,13 +46,13 @@ export default function ProductPrice({
 
   const saleClass =
     size === 'lg'
-      ? 'text-2xl font-bold text-[#d4af37] sm:text-3xl'
-      : 'text-[1.125rem] font-semibold leading-none text-[#d4af37]';
+      ? 'text-2xl font-semibold text-[#1A1A1A] sm:text-3xl'
+      : 'text-sm font-semibold leading-none text-[#1A1A1A]';
 
   const originalClass =
     size === 'lg'
-      ? 'text-base text-[#5f574d] line-through sm:text-lg'
-      : 'text-sm text-[#5f574d] line-through';
+      ? 'text-base text-[#5E5A54] line-through sm:text-lg'
+      : 'text-xs text-[#5E5A54] line-through';
 
   if (!hasDiscount) {
     return (
@@ -103,13 +103,17 @@ export function ProductCardMeta({
 }) {
   return (
     <p
-      className={`text-[0.65rem] uppercase leading-[1.6] tracking-[0.16em] text-[#a89a82] ${className}`}
+      className={`text-[0.65rem] uppercase leading-[1.6] tracking-[0.16em] text-[#5E5A54] ${className}`}
     >
-      <span className="text-[#f5e6c8]/75">{genero}</span>
-      <span aria-hidden className="mx-1.5 text-[#3d3830]">·</span>
+      <span className="text-[#1A1A1A]">{genero}</span>
+      <span aria-hidden className="mx-1.5 text-[#E6E0D6]">
+        ·
+      </span>
       <span>{tipo}</span>
-      <span aria-hidden className="mx-1.5 text-[#3d3830]">·</span>
-      <span className="text-[#d4af37]/75">{formatCategoryLabel(category)}</span>
+      <span aria-hidden className="mx-1.5 text-[#E6E0D6]">
+        ·
+      </span>
+      <span className="text-[#D4AF37]">{formatCategoryLabel(category)}</span>
     </p>
   );
 }

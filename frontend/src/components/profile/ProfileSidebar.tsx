@@ -73,16 +73,16 @@ export default function ProfileSidebar({
   const activeTab = resolveActiveTab(pathname);
 
   return (
-    <div className="bg-[#141210] border border-[#2a2520] rounded-xl p-6 text-center sticky top-24">
-      <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-[#1e1b18] border-2 border-[#d4af37] flex items-center justify-center">
-        <svg className="w-10 h-10 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className="bg-[#FFFFFF] border border-[#E6E0D6] rounded-xl p-6 text-center sticky top-24">
+      <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-[#F4F1EB] border-2 border-[#D4AF37] flex items-center justify-center">
+        <svg className="w-10 h-10 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
         </svg>
       </div>
-      <h2 className="font-heading text-lg font-bold text-[#f5e6c8] tracking-wide">
+      <h2 className="font-heading text-lg font-bold text-[#1A1A1A] tracking-wide">
         {loading ? '…' : nombre || 'Mi Cuenta'}
       </h2>
-      <p className="text-xs text-[#a89a82] mt-1 truncate px-2">{email}</p>
+      <p className="text-xs text-[#5E5A54] mt-1 truncate px-2">{email}</p>
 
       <nav className="mt-6 space-y-1" role="tablist" aria-label="Secciones de mi cuenta">
         {TABS.map((t) => (
@@ -97,8 +97,8 @@ export default function ProfileSidebar({
             className={({ isActive }) =>
               `block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-[#d4af37] text-[#0a0a0a]'
-                  : 'text-[#a89a82] hover:bg-[#1e1b18] hover:text-[#f5e6c8]'
+                  ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                  : 'text-[#5E5A54] hover:bg-[#F4F1EB] hover:text-[#1A1A1A]'
               }`
             }
           >
@@ -114,18 +114,18 @@ export default function ProfileSidebar({
         <div className="mt-4">
           <Link
             to="/administrador"
-            className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-medium uppercase tracking-wider text-[#d4af37] border border-[#d4af37]/30 hover:bg-[#d4af37]/10 transition-colors"
+            className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-medium uppercase tracking-wider text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/10 transition-colors"
           >
             Panel administrador
           </Link>
         </div>
       )}
 
-      <div className="mt-6 pt-4 border-t border-[#2a2520]">
+      <div className="mt-6 pt-4 border-t border-[#E6E0D6]">
         <button
           type="button"
           onClick={onLogout}
-          className="w-full px-4 py-3 rounded-lg text-sm font-medium text-[#a89a82] hover:bg-[#1e1b18] hover:text-[#d4af37] transition-all flex items-center gap-3"
+          className="w-full px-4 py-3 rounded-lg text-sm font-medium text-[#5E5A54] hover:bg-[#F4F1EB] hover:text-[#D4AF37] transition-all flex items-center gap-3"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

@@ -128,11 +128,11 @@ export default function OrderConfirmation() {
   if (!orderId) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-[#f5e6c8] mb-4">No hay confirmación disponible</h1>
-        <p className="text-[#a89a82] mb-6">La página de confirmación solo está disponible justo después de completar un pedido.</p>
+        <h1 className="text-2xl font-bold text-[#1A1A1A] mb-4">No hay confirmación disponible</h1>
+        <p className="text-[#5E5A54] mb-6">La página de confirmación solo está disponible justo después de completar un pedido.</p>
         <button
           onClick={() => navigate('/')}
-          className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#d4af37] text-[#0a0a0a] font-bold uppercase tracking-wider"
+          className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#D4AF37] text-[#1A1A1A] font-bold uppercase tracking-wider"
         >
           Ir al inicio
         </button>
@@ -149,14 +149,14 @@ export default function OrderConfirmation() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      <div className="bg-[#141210] border border-[#2a2520] rounded-2xl p-8 md:p-10">
+      <div className="bg-[#FFFFFF] border border-[#E6E0D6] rounded-2xl p-8 md:p-10">
         <div
           className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 ${
-            isPaid ? 'bg-[#d4af37]/10' : isRefunded ? 'bg-[#b87a7a]/10' : 'bg-[#a89a82]/10'
+            isPaid ? 'bg-[#D4AF37]/10' : isRefunded ? 'bg-[#b87a7a]/10' : 'bg-[#a89a82]/10'
           }`}
         >
           {isPaid ? (
-            <svg className="w-8 h-8 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-8 h-8 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           ) : isRefunded ? (
@@ -164,23 +164,23 @@ export default function OrderConfirmation() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg className="w-8 h-8 text-[#a89a82] animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-8 h-8 text-[#5E5A54] animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6l4 2" />
             </svg>
           )}
         </div>
 
-        <p className="text-xs uppercase tracking-[0.3em] text-[#d4af37] mb-2">
+        <p className="text-xs uppercase tracking-[0.3em] text-[#D4AF37] mb-2">
           {isPaid ? 'Pedido confirmado' : isRefunded ? 'Pedido reembolsado' : 'Procesando pago'}
         </p>
-        <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#f5e6c8] mb-4">
+        <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#1A1A1A] mb-4">
           {isPaid
             ? 'Tu pedido está en camino'
             : isRefunded
               ? 'No pudimos completar tu pedido'
               : 'Estamos confirmando tu pago'}
         </h1>
-        <p className="text-[#a89a82] mb-8">
+        <p className="text-[#5E5A54] mb-8">
           {isPaid
             ? 'Hemos recibido tu compra y empezaremos a prepararla para envío a domicilio.'
             : isRefunded
@@ -188,11 +188,11 @@ export default function OrderConfirmation() {
               : 'Esto suele tardar unos segundos. No cierres esta página.'}
         </p>
 
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#2a2520] bg-[#1e1b18] px-4 py-2 text-sm">
-          <span className="text-[#a89a82]">Estado:</span>
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E6E0D6] bg-[#F4F1EB] px-4 py-2 text-sm">
+          <span className="text-[#5E5A54]">Estado:</span>
           <span
             className={`font-semibold capitalize ${
-              isPaid ? 'text-[#d4af37]' : isRefunded ? 'text-[#d4a8a8]' : 'text-[#a89a82]'
+              isPaid ? 'text-[#D4AF37]' : isRefunded ? 'text-[#d4a8a8]' : 'text-[#5E5A54]'
             }`}
           >
             {loading && !order ? 'Cargando...' : statusLabel}
@@ -200,21 +200,21 @@ export default function OrderConfirmation() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="p-4 rounded-xl bg-[#1e1b18] border border-[#2a2520]">
-            <p className="text-xs uppercase tracking-wider text-[#a89a82] mb-1">Número de pedido</p>
-            <p className="text-[#f5e6c8] font-semibold break-all">#{orderId}</p>
+          <div className="p-4 rounded-xl bg-[#F4F1EB] border border-[#E6E0D6]">
+            <p className="text-xs uppercase tracking-wider text-[#5E5A54] mb-1">Número de pedido</p>
+            <p className="text-[#1A1A1A] font-semibold break-all">#{orderId}</p>
           </div>
-          <div className="p-4 rounded-xl bg-[#1e1b18] border border-[#2a2520]">
-            <p className="text-xs uppercase tracking-wider text-[#a89a82] mb-1">
+          <div className="p-4 rounded-xl bg-[#F4F1EB] border border-[#E6E0D6]">
+            <p className="text-xs uppercase tracking-wider text-[#5E5A54] mb-1">
               Total {isPaid ? 'pagado' : isRefunded ? 'reembolsado' : 'a pagar'}
             </p>
-            <p className="text-[#f5e6c8] font-semibold">€{total.toFixed(2)}</p>
+            <p className="text-[#1A1A1A] font-semibold">€{total.toFixed(2)}</p>
           </div>
         </div>
 
         {shippingAddress && (
-          <div className="p-4 rounded-xl bg-[#1e1b18] border border-[#2a2520] mb-8">
-            <p className="text-xs uppercase tracking-wider text-[#a89a82] mb-3">Dirección de envío</p>
+          <div className="p-4 rounded-xl bg-[#F4F1EB] border border-[#E6E0D6] mb-8">
+            <p className="text-xs uppercase tracking-wider text-[#5E5A54] mb-3">Dirección de envío</p>
             <AddressDisplay address={shippingAddress} />
           </div>
         )}
@@ -226,13 +226,13 @@ export default function OrderConfirmation() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             to={orderId ? `/mi-cuenta/pedidos/${orderId}` : '/mi-cuenta/pedidos'}
-            className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#d4af37] text-[#0a0a0a] font-bold uppercase tracking-wider"
+            className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#D4AF37] text-[#1A1A1A] font-bold uppercase tracking-wider"
           >
             Ver mis pedidos
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-[#2a2520] text-[#f5e6c8] font-bold uppercase tracking-wider hover:border-[#d4af37] transition-colors"
+            className="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-[#E6E0D6] text-[#1A1A1A] font-bold uppercase tracking-wider hover:border-[#D4AF37] transition-colors"
           >
             Volver al catálogo
           </Link>

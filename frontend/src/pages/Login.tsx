@@ -180,20 +180,20 @@ export default function Login() {
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="font-heading text-2xl font-bold text-[#d4af37] tracking-widest uppercase">
+          <Link to="/" className="font-heading text-2xl font-bold text-[#D4AF37] tracking-widest uppercase">
             tiendaRopa
           </Link>
         </div>
 
-        <div className="bg-[#141210] border border-[#2a2520] rounded-xl p-8">
+        <div className="bg-[#FFFFFF] border border-[#E6E0D6] rounded-xl p-8">
           {mode !== 'reset' && (
-            <div className="flex gap-1 mb-6 bg-[#0a0a0a] rounded-lg p-1">
+            <div className="flex gap-1 mb-6 bg-[#FAF9F6] rounded-lg p-1">
               <button
                 onClick={() => { setMode('login'); resetForm(); }}
                 className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-colors ${
                   mode === 'login'
-                    ? 'bg-[#d4af37] text-[#0a0a0a]'
-                    : 'text-[#a89a82] hover:text-[#f5e6c8]'
+                    ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                    : 'text-[#5E5A54] hover:text-[#1A1A1A]'
                 }`}
               >
                 Iniciar Sesión
@@ -202,8 +202,8 @@ export default function Login() {
                 onClick={() => { setMode('register'); resetForm(); }}
                 className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-colors ${
                   mode === 'register'
-                    ? 'bg-[#d4af37] text-[#0a0a0a]'
-                    : 'text-[#a89a82] hover:text-[#f5e6c8]'
+                    ? 'bg-[#D4AF37] text-[#1A1A1A]'
+                    : 'text-[#5E5A54] hover:text-[#1A1A1A]'
                 }`}
               >
                 Registrarse
@@ -214,20 +214,20 @@ export default function Login() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">Nombre completo</label>
+                <label className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">Nombre completo</label>
                 <input
                   type="text"
                   required
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
                   placeholder="Tu nombre"
-                  className="w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-3 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
+                  className="w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-3 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">Email</label>
+              <label className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">Email</label>
               <div className="relative">
                 <input
                   type="email"
@@ -236,12 +236,12 @@ export default function Login() {
                   onChange={(e) => handleEmailChange(e.target.value)}
                   onBlur={handleEmailBlur}
                   placeholder="tu@email.com"
-                  className={`w-full bg-[#1e1b18] border rounded-lg px-4 py-3 pr-10 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all ${
+                  className={`w-full bg-[#F4F1EB] border rounded-lg px-4 py-3 pr-10 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all ${
                     emailTouched && emailFormatError ? 'border-red-500' :
                     emailTouched && emailCheckStatus === 'exists' ? 'border-red-500' :
                     emailTouched && emailCheckStatus === 'available' ? 'border-green-500/60' :
                     emailTouched && emailCheckStatus === 'checking' ? 'border-yellow-500/50' :
-                    'border-[#2a2520]'
+                    'border-[#E6E0D6]'
                   }`}
                 />
                 {emailTouched && emailCheckStatus === 'available' && (
@@ -263,27 +263,27 @@ export default function Login() {
                 <p className="text-green-400/70 text-xs mt-1">Email disponible</p>
               )}
               {emailTouched && emailCheckStatus === 'checking' && !emailFormatError && (
-                <p className="text-[#a89a82] text-xs mt-1">Verificando...</p>
+                <p className="text-[#5E5A54] text-xs mt-1">Verificando...</p>
               )}
             </div>
 
             {mode === 'register' && (
               <div>
-                <label className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">Confirmar email</label>
+                <label className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">Confirmar email</label>
                 <input
                   type="email"
                   required
                   value={emailConfirm}
                   onChange={(e) => setEmailConfirm(e.target.value)}
                   placeholder="Repite tu email"
-                  className="w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-3 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
+                  className="w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-3 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
                 />
               </div>
             )}
 
             {(mode === 'login' || mode === 'register') && (
               <div>
-                <label className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">Contraseña</label>
+                <label className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">Contraseña</label>
                 <div className="relative">
                   <input
                     type="password"
@@ -293,10 +293,10 @@ export default function Login() {
                     onChange={(e) => handlePasswordChange(e.target.value)}
                     onBlur={handlePasswordBlur}
                     placeholder="••••••••"
-                    className={`w-full bg-[#1e1b18] border rounded-lg px-4 py-3 pr-10 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all ${
+                    className={`w-full bg-[#F4F1EB] border rounded-lg px-4 py-3 pr-10 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all ${
                       passwordTouched && passwordError ? 'border-red-500' :
                       passwordTouched && password.length >= 6 ? 'border-green-500/60' :
-                      'border-[#2a2520]'
+                      'border-[#E6E0D6]'
                     }`}
                   />
                   {passwordTouched && password.length >= 6 && (
@@ -311,7 +311,7 @@ export default function Login() {
 
             {mode === 'register' && (
               <div>
-                <label className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">Confirmar contraseña</label>
+                <label className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">Confirmar contraseña</label>
                 <input
                   type="password"
                   required
@@ -319,7 +319,7 @@ export default function Login() {
                   value={passwordConfirm}
                   onChange={(e) => setPasswordConfirm(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-3 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
+                  className="w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-3 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:outline-none transition-all"
                 />
               </div>
             )}
@@ -329,7 +329,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => { setMode('reset'); setError(''); }}
-                  className="text-xs text-[#d4af37] hover:text-[#f5e6c8] transition-colors"
+                  className="text-xs text-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
                 >
                   He olvidado la contraseña
                 </button>
@@ -337,7 +337,7 @@ export default function Login() {
             )}
 
             {mode === 'reset' && resetSent && (
-              <div className="bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#d4af37] px-4 py-3 rounded-lg text-sm">
+              <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] px-4 py-3 rounded-lg text-sm">
                 Se envió un email con las instrucciones para recuperar tu contraseña. Revisa tu bandeja de entrada.
               </div>
             )}
@@ -351,11 +351,11 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading || (mode === 'reset' && resetSent)}
-              className="w-full bg-[#d4af37] text-[#0a0a0a] py-3 rounded-lg font-bold hover:bg-[#b8962e] disabled:opacity-50 transition-colors uppercase tracking-wider text-sm"
+              className="w-full bg-[#D4AF37] text-[#1A1A1A] py-3 rounded-lg font-bold hover:bg-[#BE9A2C] disabled:opacity-50 transition-colors uppercase tracking-wider text-sm"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
-                  <div className="w-4 h-4 border-2 border-[#0a0a0a] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#E6E0D6] border-t-transparent rounded-full animate-spin" />
                   Procesando...
                 </span>
               ) : mode === 'login' ? 'Iniciar Sesión' : mode === 'register' ? 'Crear Cuenta' : 'Enviar'}
@@ -365,7 +365,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => { setMode('login'); resetForm(); }}
-                className="w-full text-sm text-[#a89a82] hover:text-[#d4af37] transition-colors"
+                className="w-full text-sm text-[#5E5A54] hover:text-[#D4AF37] transition-colors"
               >
                 Volver al inicio de sesión
               </button>
@@ -373,8 +373,8 @@ export default function Login() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-[#a89a82] mt-6">
-          <Link to="/" className="hover:text-[#d4af37] transition-colors">Volver a la tienda</Link>
+        <p className="text-center text-xs text-[#5E5A54] mt-6">
+          <Link to="/" className="hover:text-[#D4AF37] transition-colors">Volver a la tienda</Link>
         </p>
       </div>
     </div>

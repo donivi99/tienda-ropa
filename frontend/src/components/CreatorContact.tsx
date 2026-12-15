@@ -47,14 +47,14 @@ export default function CreatorContact({ defaultName = '', defaultEmail = '' }: 
   if (submitted) {
     return (
       <div className="text-center py-12">
-        <h3 className="text-xl font-semibold mb-2 text-[#f5e6c8]">Mensaje enviado</h3>
-        <p className="text-[#a89a82]">Gracias por contactarnos. Te responderemos pronto.</p>
+        <h3 className="text-xl font-semibold mb-2 text-[#1A1A1A]">Mensaje enviado</h3>
+        <p className="text-[#5E5A54]">Gracias por contactarnos. Te responderemos pronto.</p>
       </div>
     );
   }
 
   const inputClass =
-    'w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-2 text-[#f5e6c8] placeholder-[#a89a82] focus:ring-2 focus:ring-[#d4af37] focus:outline-none';
+    'w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-2 text-[#1A1A1A] placeholder-[#a89a82] focus:ring-2 focus:ring-[#d4af37] focus:outline-none';
 
   return (
     <form onSubmit={handleSubmit} className="max-w-lg mx-auto space-y-4">
@@ -95,7 +95,7 @@ export default function CreatorContact({ defaultName = '', defaultEmail = '' }: 
           onChange={(e) => setForm({ ...form, customRequest: e.target.checked })}
           className="w-4 h-4 accent-[#d4af37]"
         />
-        <span className="text-sm text-[#a89a82]">Es un pedido personalizado</span>
+        <span className="text-sm text-[#5E5A54]">Es un pedido personalizado</span>
       </label>
 
       {error && (
@@ -107,7 +107,7 @@ export default function CreatorContact({ defaultName = '', defaultEmail = '' }: 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#d4af37] text-[#0a0a0a] py-3 rounded-lg font-bold hover:bg-[#b8962e] disabled:opacity-50 transition-colors uppercase tracking-wider"
+        className="w-full bg-[#D4AF37] text-[#1A1A1A] py-3 rounded-lg font-bold hover:bg-[#BE9A2C] disabled:opacity-50 transition-colors uppercase tracking-wider"
       >
         {loading ? 'Enviando...' : 'Enviar Mensaje'}
       </button>

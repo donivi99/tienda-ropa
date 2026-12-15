@@ -47,12 +47,12 @@ export default function ProductPurchasePanel({
       <div className="space-y-3">
         <ProductCardMeta genero={product.genero} tipo={product.tipo} category={product.category} />
         <h1
-          className="font-heading text-3xl font-bold leading-tight text-[#f5e6c8] md:text-4xl"
+          className="font-heading text-3xl font-bold leading-tight text-[#1A1A1A] md:text-4xl"
         >
           {product.name}
         </h1>
         {product.productoId && (
-          <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#a89a82]">
+          <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#5E5A54]">
             Ref. {product.productoId}
           </p>
         )}
@@ -65,19 +65,19 @@ export default function ProductPurchasePanel({
       </div>
 
       {showDescription && (
-        <div className="border-t border-[#2a2520] pt-6">
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+        <div className="border-t border-[#E6E0D6] pt-6">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
             Descripción
           </h2>
-          <p className="max-w-prose text-sm leading-relaxed text-[#a89a82]">{product.description}</p>
+          <p className="max-w-prose text-sm leading-relaxed text-[#5E5A54]">{product.description}</p>
         </div>
       )}
 
-      <fieldset className="border-t border-[#2a2520] pt-6" disabled={isOutOfStock}>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#f5e6c8]">
+      <fieldset className="border-t border-[#E6E0D6] pt-6" disabled={isOutOfStock}>
+        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]">
           Color
           {selectedColor && (
-            <span className="ml-2 font-normal normal-case tracking-normal text-[#a89a82]">
+            <span className="ml-2 font-normal normal-case tracking-normal text-[#5E5A54]">
               — {selectedColor}
             </span>
           )}
@@ -100,7 +100,7 @@ export default function ProductPurchasePanel({
                 }`}
               >
                 <span
-                  className="block h-9 w-9 rounded-full border border-[#2a2520]/80 shadow-sm"
+                  className="block h-9 w-9 rounded-full border border-[#E6E0D6]/80 shadow-sm"
                   style={getColorStyle(color)}
                 />
               </button>
@@ -109,8 +109,8 @@ export default function ProductPurchasePanel({
         </div>
       </fieldset>
 
-      <fieldset className="border-t border-[#2a2520] pt-6" disabled={isOutOfStock}>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#f5e6c8]">
+      <fieldset className="border-t border-[#E6E0D6] pt-6" disabled={isOutOfStock}>
+        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]">
           Talla
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -128,10 +128,10 @@ export default function ProductPurchasePanel({
                 aria-pressed={selected}
                 className={`min-w-[3rem] rounded-xl border px-3 py-2.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] ${
                   selected
-                    ? 'border-[#d4af37] bg-[#d4af37] text-[#0a0a0a]'
+                    ? 'border-[#D4AF37] bg-[#D4AF37] text-[#1A1A1A]'
                     : unavailable
                       ? 'cursor-not-allowed border-[#1e1b18] text-[#3d3830] line-through'
-                      : 'border-[#2a2520] text-[#f5e6c8] hover:border-[#d4af37]/60'
+                      : 'border-[#E6E0D6] text-[#1A1A1A] hover:border-[#D4AF37]/60'
                 }`}
               >
                 {size}
@@ -146,7 +146,7 @@ export default function ProductPurchasePanel({
                 ? 'text-red-400'
                 : stockForSize <= 5
                   ? 'text-amber-400'
-                  : 'text-[#a89a82]'
+                  : 'text-[#5E5A54]'
             }`}
           >
             {stockForSize <= 0
@@ -159,8 +159,8 @@ export default function ProductPurchasePanel({
       </fieldset>
 
       {selectedSize && selectedColor && maxQuantity > 0 && (
-        <fieldset className="border-t border-[#2a2520] pt-6">
-          <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#f5e6c8]">
+        <fieldset className="border-t border-[#E6E0D6] pt-6">
+          <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1A1A1A]">
             Cantidad
           </legend>
           <div className="flex items-center gap-3">
@@ -169,12 +169,12 @@ export default function ProductPurchasePanel({
               onClick={() => onQuantityChange(quantity - 1)}
               disabled={quantity <= 1}
               aria-label="Reducir cantidad"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2a2520] text-lg text-[#f5e6c8] transition-colors hover:border-[#d4af37] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E0D6] text-lg text-[#1A1A1A] transition-colors hover:border-[#D4AF37] disabled:cursor-not-allowed disabled:opacity-40"
             >
               −
             </button>
             <span
-              className="min-w-[2.5rem] text-center text-lg font-semibold text-[#f5e6c8]"
+              className="min-w-[2.5rem] text-center text-lg font-semibold text-[#1A1A1A]"
               aria-live="polite"
               aria-label={`Cantidad: ${quantity}`}
             >
@@ -185,11 +185,11 @@ export default function ProductPurchasePanel({
               onClick={() => onQuantityChange(quantity + 1)}
               disabled={quantity >= maxQuantity}
               aria-label="Aumentar cantidad"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2a2520] text-lg text-[#f5e6c8] transition-colors hover:border-[#d4af37] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E0D6] text-lg text-[#1A1A1A] transition-colors hover:border-[#D4AF37] disabled:cursor-not-allowed disabled:opacity-40"
             >
               +
             </button>
-            <span className="text-xs text-[#a89a82]">
+            <span className="text-xs text-[#5E5A54]">
               Máx. {maxQuantity}
             </span>
           </div>
@@ -229,8 +229,8 @@ export function AddToCartButton({
         disabled={!canAdd}
         className={`flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold uppercase tracking-wider transition-all ${
           canAdd
-            ? 'bg-[#d4af37] text-[#0a0a0a] hover:bg-[#b8962e] hover:shadow-[0_8px_30px_rgba(212,175,55,0.25)]'
-            : 'cursor-not-allowed bg-[#1e1b18] text-[#5f574d]'
+            ? 'bg-[#D4AF37] text-[#1A1A1A] hover:bg-[#BE9A2C] hover:shadow-[0_8px_30px_rgba(212,175,55,0.25)]'
+            : 'cursor-not-allowed bg-[#F4F1EB] text-[#5E5A54]'
         }`}
       >
         {added ? (

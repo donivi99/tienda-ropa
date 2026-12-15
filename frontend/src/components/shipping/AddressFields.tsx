@@ -23,7 +23,7 @@ export default function AddressFields({
   return (
     <>
       <div>
-        <label htmlFor={`${idPrefix}-calle`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+        <label htmlFor={`${idPrefix}-calle`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
           Calle *
         </label>
         <input
@@ -38,7 +38,7 @@ export default function AddressFields({
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div>
-          <label htmlFor={`${idPrefix}-numero`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-numero`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Número *
           </label>
           <input
@@ -51,7 +51,7 @@ export default function AddressFields({
           />
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-portal`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-portal`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Portal
           </label>
           <input
@@ -63,7 +63,7 @@ export default function AddressFields({
           />
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-escalera`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-escalera`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Escalera
           </label>
           <input
@@ -75,7 +75,7 @@ export default function AddressFields({
           />
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-piso`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-piso`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Piso
           </label>
           <input
@@ -90,7 +90,7 @@ export default function AddressFields({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor={`${idPrefix}-puerta`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-puerta`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Puerta
           </label>
           <input
@@ -102,7 +102,7 @@ export default function AddressFields({
           />
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-cp`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-cp`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Código Postal *
           </label>
           <input
@@ -118,7 +118,7 @@ export default function AddressFields({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor={`${idPrefix}-ciudad`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-ciudad`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Ciudad *
           </label>
           <input
@@ -131,7 +131,7 @@ export default function AddressFields({
           />
         </div>
         <div>
-          <label htmlFor={`${idPrefix}-provincia`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor={`${idPrefix}-provincia`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Provincia *
           </label>
           <input
@@ -146,7 +146,7 @@ export default function AddressFields({
       </div>
 
       <div>
-        <label htmlFor={`${idPrefix}-ref`} className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+        <label htmlFor={`${idPrefix}-ref`} className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
           Referencias
         </label>
         <textarea

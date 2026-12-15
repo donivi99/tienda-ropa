@@ -79,21 +79,21 @@ export default function OrderReceipt({ order, onClose }: OrderReceiptProps) {
       role="presentation"
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-[#2a2520] bg-[#141210] shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-[#E6E0D6] bg-[#FFFFFF] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-receipt-title"
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-[#2a2520] px-6 py-4">
-          <h2 id="order-receipt-title" className="font-heading text-lg font-bold text-[#f5e6c8]">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E6E0D6] px-6 py-4">
+          <h2 id="order-receipt-title" className="font-heading text-lg font-bold text-[#1A1A1A]">
             Mi recibo
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar recibo"
-            className="rounded-lg p-1.5 text-[#a89a82] transition-colors hover:bg-[#2a2520] hover:text-[#f5e6c8]"
+            className="rounded-lg p-1.5 text-[#5E5A54] transition-colors hover:bg-[#2a2520] hover:text-[#1A1A1A]"
           >
             <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -107,7 +107,7 @@ export default function OrderReceipt({ order, onClose }: OrderReceiptProps) {
             className="rounded-xl bg-[#faf8f4] p-6 text-[#1a1714] shadow-inner"
           >
             <header className="border-b border-[#e8e0d0] pb-4">
-              <p className="font-heading text-xl font-bold tracking-wide text-[#0a0a0a]">
+              <p className="font-heading text-xl font-bold tracking-wide text-[#1A1A1A]">
                 {STORE_NAME}
               </p>
               {STORE_EMAIL && (
@@ -229,7 +229,7 @@ export default function OrderReceipt({ order, onClose }: OrderReceiptProps) {
           </div>
         </div>
 
-        <div className="shrink-0 space-y-2 border-t border-[#2a2520] px-6 py-4">
+        <div className="shrink-0 space-y-2 border-t border-[#E6E0D6] px-6 py-4">
           {exportError && (
             <p className="text-center text-sm text-red-400" role="status">
               {exportError}
@@ -239,14 +239,14 @@ export default function OrderReceipt({ order, onClose }: OrderReceiptProps) {
             type="button"
             disabled={exporting}
             onClick={() => void handleExportPdf()}
-            className="w-full rounded-lg bg-[#d4af37] px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#0a0a0a] transition-colors hover:bg-[#b8962e] disabled:opacity-50"
+            className="w-full rounded-lg bg-[#D4AF37] px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#1A1A1A] transition-colors hover:bg-[#BE9A2C] disabled:opacity-50"
           >
             {exporting ? 'Generando PDF…' : 'Guardar PDF'}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-lg border border-[#2a2520] px-4 py-3 text-sm font-semibold uppercase tracking-wider text-[#f5e6c8] transition-colors hover:border-[#d4af37]"
+            className="w-full rounded-lg border border-[#E6E0D6] px-4 py-3 text-sm font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors hover:border-[#D4AF37]"
           >
             Cerrar
           </button>

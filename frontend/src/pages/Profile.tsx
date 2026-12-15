@@ -88,21 +88,21 @@ export default function Profile() {
 
   if (profileLoading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#2a2520] border-t-[#d4af37]" />
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#E6E0D6] border-t-[#d4af37]" />
       </div>
     );
   }
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <p className="text-red-300 mb-4">No se pudo cargar tu perfil.</p>
           <button
             type="button"
             onClick={() => void refreshProfile()}
-            className="px-6 py-3 rounded-lg bg-[#d4af37] text-[#0a0a0a] font-bold uppercase tracking-wider text-sm"
+            className="px-6 py-3 rounded-lg bg-[#D4AF37] text-[#1A1A1A] font-bold uppercase tracking-wider text-sm"
           >
             Reintentar
           </button>
@@ -118,7 +118,7 @@ export default function Profile() {
   const shippingProfile = profileToShippingAddress(profile);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-[#FAF9F6]">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1">
@@ -189,12 +189,12 @@ export default function Profile() {
                 element={
                   <div className="space-y-6" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact">
                     <div>
-                      <h1 className="font-heading text-2xl font-bold text-[#f5e6c8] uppercase tracking-wider">
+                      <h1 className="font-heading text-2xl font-bold text-[#1A1A1A] uppercase tracking-wider">
                         Contactar al Creador
                       </h1>
-                      <p className="text-[#a89a82] text-sm mt-1">¿Tienes una idea personalizada? Escríbenos</p>
+                      <p className="text-[#5E5A54] text-sm mt-1">¿Tienes una idea personalizada? Escríbenos</p>
                     </div>
-                    <div className="bg-[#141210] border border-[#2a2520] rounded-xl p-6">
+                    <div className="bg-[#FFFFFF] border border-[#E6E0D6] rounded-xl p-6">
                       <CreatorContact defaultName={profile.nombre} defaultEmail={profile.email} />
                     </div>
                   </div>

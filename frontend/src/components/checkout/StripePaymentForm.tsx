@@ -58,11 +58,11 @@ export default function StripePaymentForm({ orderId, onSuccess, onError }: Strip
       <button
         type="submit"
         disabled={!stripe || processing}
-        className="w-full bg-[#d4af37] text-[#0a0a0a] py-3 rounded-lg font-bold hover:bg-[#b8962e] disabled:opacity-50 transition-colors uppercase tracking-wider"
+        className="w-full bg-[#D4AF37] text-[#1A1A1A] py-3 rounded-lg font-bold hover:bg-[#BE9A2C] disabled:opacity-50 transition-colors uppercase tracking-wider"
       >
         {processing ? 'Procesando pago...' : 'Pagar ahora'}
       </button>
-      <p className="text-xs text-[#a89a82] text-center">
+      <p className="text-xs text-[#5E5A54] text-center">
         Pago seguro procesado por Stripe. Modo prueba: usa la tarjeta 4242 4242 4242 4242.
       </p>
     </form>

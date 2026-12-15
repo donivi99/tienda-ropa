@@ -22,7 +22,6 @@ function getPageMeta(category: 'mujer' | 'hombre' | 'niños') {
       eyebrow: 'Colección femenina',
       title: 'Mujer',
       description: 'Piezas con silueta, textura y presencia para un armario más refinado.',
-      accent: 'from-[#d4af37]/25 via-[#f5e6c8]/8 to-transparent',
       metric: 'Selección curada',
     };
   }
@@ -31,7 +30,6 @@ function getPageMeta(category: 'mujer' | 'hombre' | 'niños') {
       eyebrow: 'Colección infantil',
       title: 'Niños',
       description: 'Prendas cómodas y resistentes para el día a día, con colores vivos y tejidos suaves.',
-      accent: 'from-[#d4af37]/20 via-[#5fcf80]/10 to-transparent',
       metric: 'Mini estilos',
     };
   }
@@ -39,7 +37,6 @@ function getPageMeta(category: 'mujer' | 'hombre' | 'niños') {
     eyebrow: 'Colección masculina',
     title: 'Hombre',
     description: 'Una lectura más sobria y contemporánea, con prendas versátiles y premium.',
-    accent: 'from-[#d4af37]/20 via-[#a89a82]/10 to-transparent',
     metric: 'Estilo esencial',
   };
 }
@@ -155,59 +152,45 @@ export default function CollectionPage({ category }: CollectionPageProps) {
   };
 
   return (
-    <div className="relative overflow-hidden">
-      <div className={`pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b ${pageMeta.accent}`} />
-      <div className="pointer-events-none absolute right-[-8rem] top-24 h-72 w-72 rounded-full bg-[#d4af37]/10 blur-3xl" />
-      <div className="pointer-events-none absolute left-[-10rem] top-48 h-80 w-80 rounded-full bg-[#f5e6c8]/5 blur-3xl" />
-
-      <div className="relative mx-auto max-w-[1600px] px-5 py-8 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 lg:py-10">
-        <section className="mb-10 rounded-[2rem] border border-white/8 bg-[#11100e]/70 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl lg:p-8">
-          <div className="space-y-5">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#d4af37]/20 bg-[#141210]/80 px-4 py-2 text-[0.7rem] uppercase tracking-[0.3em] text-[#d4af37]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />
+    <div className="bg-[#FAF9F6]">
+      <div className="mx-auto max-w-7xl px-6 py-10 lg:py-12">
+        <section className="mb-10 border border-[#E6E0D6] bg-[#EDE6DB] p-8 lg:p-10">
+          <div className="space-y-4">
+            <span className="inline-flex w-fit rounded-[4px] bg-[#D4AF37] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#1A1A1A]">
               {pageMeta.eyebrow}
+            </span>
+            <div className="max-w-3xl space-y-3">
+              <h1 className="font-heading text-4xl text-[#1A1A1A] sm:text-5xl">{pageMeta.title}</h1>
+              <p className="max-w-2xl text-sm leading-7 text-[#5E5A54] sm:text-base">{pageMeta.description}</p>
             </div>
-            <div className="max-w-3xl space-y-4">
-              <h1 className="font-heading text-4xl font-semibold text-[#f5e6c8] sm:text-5xl lg:text-6xl">
-                {pageMeta.title}
-              </h1>
-              <p className="max-w-2xl text-base leading-7 text-[#a89a82] sm:text-lg">{pageMeta.description}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <span className="rounded-full border border-[#2a2520] bg-[#141210] px-4 py-2 text-xs uppercase tracking-[0.24em] text-[#f5e6c8]">
-                {pageMeta.metric}
-              </span>
-              <span className="rounded-full border border-[#2a2520] bg-[#141210] px-4 py-2 text-xs uppercase tracking-[0.24em] text-[#a89a82]">
-                Filtros avanzados
-              </span>
-              <span className="rounded-full border border-[#2a2520] bg-[#141210] px-4 py-2 text-xs uppercase tracking-[0.24em] text-[#a89a82]">
-                Edición curada
-              </span>
-            </div>
+            <p className="text-xs uppercase tracking-widest text-[#5E5A54]">{pageMeta.metric}</p>
           </div>
         </section>
 
-        {error && <div className="mb-6 rounded-2xl border border-red-800/60 bg-red-950/30 px-4 py-3 text-sm text-red-200">{error}</div>}
+        {error && (
+          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-sm text-[#a89a82]">
+          <div className="flex items-center gap-3 text-sm text-[#5E5A54]">
             <span>{filteredProducts.length} productos encontrados</span>
             {activeFiltersCount > 0 && (
-              <span className="rounded-full border border-[#d4af37]/20 bg-[#141210] px-3 py-1 text-xs uppercase tracking-[0.22em] text-[#d4af37]">
+              <span className="border-b-2 border-[#1A1A1A] pb-0.5 text-xs font-medium text-[#1A1A1A]">
                 {activeFiltersCount} filtros activos
               </span>
             )}
           </div>
           {!loading && allProducts.length > 0 && (
-            <div className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.22em] text-[#a89a82]">
-              <span className="rounded-full border border-[#2a2520] bg-[#141210] px-3 py-2">Precio desde {priceStats.min}€</span>
-              <span className="rounded-full border border-[#2a2520] bg-[#141210] px-3 py-2">Hasta {priceStats.max}€</span>
+            <div className="flex flex-wrap gap-4 text-xs text-[#5E5A54]">
+              <span>Precio desde {priceStats.min}€</span>
+              <span>Hasta {priceStats.max}€</span>
             </div>
           )}
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)] lg:items-start 2xl:gap-12">
-          {/* Desktop sidebar */}
+        <div className="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start xl:grid-cols-[300px_minmax(0,1fr)]">
           <div className="hidden lg:block">
             {!loading && (
               <FilterSidebar
@@ -223,8 +206,8 @@ export default function CollectionPage({ category }: CollectionPageProps) {
           <div className="space-y-8">
             {loading ? (
               <div className="py-20 text-center">
-                <div className="inline-block h-9 w-9 animate-spin rounded-full border-4 border-[#2a2520] border-t-[#d4af37]" />
-                <p className="mt-4 text-sm text-[#a89a82]">Cargando colección…</p>
+                <div className="inline-block h-8 w-8 animate-spin rounded-full border-2 border-[#E6E0D6] border-t-[#D4AF37]" />
+                <p className="mt-4 text-sm text-[#5E5A54]">Cargando colección…</p>
               </div>
             ) : (
               <ProductGrid products={filteredProducts} />
@@ -233,55 +216,42 @@ export default function CollectionPage({ category }: CollectionPageProps) {
         </div>
       </div>
 
-      {/* Mobile floating filter button */}
       {!loading && (
         <button
           onClick={() => setMobileFiltersOpen(true)}
-          className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 lg:hidden flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#141210]/95 px-6 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#d4af37] shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all hover:bg-[#1a1714] hover:shadow-[0_8px_40px_rgba(212,175,55,0.15)]"
+          className="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-[4px] border border-[#E6E0D6] bg-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#1A1A1A] lg:hidden"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
           </svg>
           Filtros
           {activeFiltersCount > 0 && (
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#d4af37] text-[0.6rem] font-bold text-[#0a0a0a]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-[#1A1A1A]">
               {activeFiltersCount}
             </span>
           )}
         </button>
       )}
 
-      {/* Mobile bottom sheet overlay */}
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
-            onClick={() => setMobileFiltersOpen(false)}
-          />
-
-          {/* Sheet */}
-          <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-in slide-in-from-bottom duration-300">
-            <div className="flex flex-col rounded-t-[2rem] border-t border-white/10 bg-[#12100e] shadow-[0_-8px_40px_rgba(0,0,0,0.5)]">
-              {/* Handle */}
-              <div className="flex justify-center pt-3 pb-2">
-                <div className="h-1 w-10 rounded-full bg-[#2a2520]" />
+          <div className="absolute inset-0 bg-[#1A1A1A]/40" onClick={() => setMobileFiltersOpen(false)} />
+          <div className="absolute inset-x-0 bottom-0 max-h-[85vh]">
+            <div className="flex flex-col rounded-t-xl border-t border-[#E6E0D6] bg-[#FAF9F6]">
+              <div className="flex justify-center pb-2 pt-3">
+                <div className="h-1 w-10 rounded-full bg-[#E6E0D6]" />
               </div>
-
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-white/8 px-5 py-3">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#f5e6c8]">Filtros</h2>
+              <div className="flex items-center justify-between border-b border-[#E6E0D6] px-5 py-3">
+                <h2 className="text-sm font-semibold uppercase tracking-widest text-[#1A1A1A]">Filtros</h2>
                 <button
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="rounded-full p-1.5 text-[#a89a82] hover:bg-white/5 hover:text-[#f5e6c8] transition-colors"
+                  className="p-1.5 text-[#5E5A54] transition-colors hover:text-[#1A1A1A]"
                 >
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
-
-              {/* Scrollable content */}
               <div className="overflow-y-auto overscroll-contain p-5" style={{ maxHeight: 'calc(85vh - 140px)' }}>
                 <FilterSidebar
                   products={allProducts}
@@ -291,12 +261,10 @@ export default function CollectionPage({ category }: CollectionPageProps) {
                   activeFiltersCount={activeFiltersCount}
                 />
               </div>
-
-              {/* Apply button */}
-              <div className="border-t border-white/8 p-4">
+              <div className="border-t border-[#E6E0D6] p-4">
                 <button
                   onClick={() => setMobileFiltersOpen(false)}
-                  className="w-full rounded-xl bg-[#d4af37] py-3.5 text-xs font-semibold uppercase tracking-[0.26em] text-[#0a0a0a] transition-colors hover:bg-[#c9a432]"
+                  className="w-full rounded-[4px] bg-[#D4AF37] py-3.5 text-xs font-semibold uppercase tracking-widest text-[#1A1A1A] transition-colors hover:bg-[#BE9A2C]"
                 >
                   Ver {filteredProducts.length} productos
                 </button>

@@ -11,20 +11,20 @@ export default function AddressDisplay({ address, showContact = true, className 
   const details = formatAddressDetails(address);
 
   return (
-    <div className={`space-y-1 text-sm text-[#f5e6c8] ${className}`}>
+    <div className={`space-y-1 text-sm text-[#1A1A1A] ${className}`}>
       {showContact && (
         <>
           <p>{address.nombre}</p>
-          <p className="text-[#a89a82]">Tel: {address.telefono}</p>
+          <p className="text-[#5E5A54]">Tel: {address.telefono}</p>
         </>
       )}
       <p>{formatStreetLine(address)}</p>
-      {details && <p className="text-[#a89a82]">{details}</p>}
+      {details && <p className="text-[#5E5A54]">{details}</p>}
       <p>
         {address.codigoPostal} {address.ciudad}, {address.provincia}
       </p>
       {address.referencias?.trim() && (
-        <p className="text-[#a89a82]">Ref: {address.referencias.trim()}</p>
+        <p className="text-[#5E5A54]">Ref: {address.referencias.trim()}</p>
       )}
     </div>
   );

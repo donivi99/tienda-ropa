@@ -61,20 +61,20 @@ export default function ProfileDataForm({ profile, onSaved }: ProfileDataFormPro
   };
 
   const inputClass =
-    'w-full bg-[#1e1b18] border border-[#2a2520] rounded-lg px-4 py-3 text-[#f5e6c8] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:border-[#d4af37] focus:outline-none transition-all';
+    'w-full bg-[#F4F1EB] border border-[#E6E0D6] rounded-lg px-4 py-3 text-[#1A1A1A] placeholder-[#a89a82]/50 focus:ring-2 focus:ring-[#d4af37] focus:border-[#D4AF37] focus:outline-none transition-all';
 
   return (
     <div className="space-y-6" role="tabpanel" id="panel-data" aria-labelledby="tab-data">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-[#f5e6c8] uppercase tracking-wider">
+        <h1 className="font-heading text-2xl font-bold text-[#1A1A1A] uppercase tracking-wider">
           Mis Datos
         </h1>
-        <p className="text-[#a89a82] text-sm mt-1">Información para tus envíos a domicilio</p>
+        <p className="text-[#5E5A54] text-sm mt-1">Información para tus envíos a domicilio</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-[#141210] border border-[#2a2520] rounded-xl p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="bg-[#FFFFFF] border border-[#E6E0D6] rounded-xl p-6 space-y-6">
         <div>
-          <label htmlFor="profile-nombre" className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor="profile-nombre" className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Nombre *
           </label>
           <input
@@ -90,7 +90,7 @@ export default function ProfileDataForm({ profile, onSaved }: ProfileDataFormPro
         </div>
 
         <div>
-          <label htmlFor="profile-phone" className="block text-xs text-[#a89a82] uppercase tracking-wider mb-1.5">
+          <label htmlFor="profile-phone" className="block text-xs text-[#5E5A54] uppercase tracking-wider mb-1.5">
             Teléfono *
           </label>
           <input
@@ -118,7 +118,7 @@ export default function ProfileDataForm({ profile, onSaved }: ProfileDataFormPro
             aria-live="polite"
             className={`px-4 py-3 rounded-lg text-sm ${
               saveMsg.type === 'ok'
-                ? 'bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#d4af37]'
+                ? 'bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37]'
                 : 'bg-red-900/20 border border-red-800/50 text-red-300'
             }`}
           >
@@ -130,11 +130,11 @@ export default function ProfileDataForm({ profile, onSaved }: ProfileDataFormPro
           <button
             type="submit"
             disabled={saving}
-            className="bg-[#d4af37] text-[#0a0a0a] px-8 py-3 rounded-lg font-bold hover:bg-[#b8962e] disabled:opacity-50 transition-colors uppercase tracking-wider text-sm"
+            className="bg-[#D4AF37] text-[#1A1A1A] px-8 py-3 rounded-lg font-bold hover:bg-[#BE9A2C] disabled:opacity-50 transition-colors uppercase tracking-wider text-sm"
           >
             {saving ? (
               <span className="flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-[#0a0a0a] border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-[#E6E0D6] border-t-transparent rounded-full animate-spin" />
                 Guardando...
               </span>
             ) : 'Guardar Datos'}

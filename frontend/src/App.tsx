@@ -23,7 +23,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <div className="min-h-screen bg-[#0a0a0a]">
+          <div className="min-h-screen bg-[#FAF9F6]">
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />

@@ -156,11 +156,11 @@ export default function ProductDetail() {
   if (error) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <div className="rounded-2xl border border-[#2a2520] bg-[#141210] p-8">
+        <div className="rounded-2xl border border-[#E6E0D6] bg-[#FFFFFF] p-8">
           <p className="text-red-300">{error}</p>
           <Link
             to="/"
-            className="mt-6 inline-block text-sm uppercase tracking-wider text-[#d4af37] hover:text-[#f5e6c8] transition-colors"
+            className="mt-6 inline-block text-sm uppercase tracking-wider text-[#D4AF37] hover:text-[#1A1A1A] transition-colors"
           >
             Volver al catálogo
           </Link>
@@ -214,7 +214,7 @@ export default function ProductDetail() {
       </div>
 
       {/* Barra fija móvil */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#2a2520] bg-[#0a0a0a]/95 p-4 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E6E0D6] bg-[#FAF9F6]/95 p-4 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-4">
           <div className="min-w-0 shrink-0">
             <ProductPrice
