@@ -78,14 +78,14 @@ function HomeLanding() {
 
   return (
     <>
-      {/* Hero split editorial 50/50 */}
-      <section className="mx-auto max-w-7xl px-6 pt-6 md:pt-8">
-        <div className="grid grid-cols-1 overflow-hidden md:grid-cols-2 md:h-[480px] lg:h-[520px]">
-          <div className="flex flex-col justify-center bg-[#EDE6DB] p-10 lg:p-16">
+      {/* Hero split editorial 50/50 — full viewport */}
+      <section className="w-full min-h-[calc(100dvh-68px)]">
+        <div className="grid min-h-[calc(100dvh-68px)] grid-cols-1 overflow-hidden md:grid-cols-2">
+          <div className="flex flex-col justify-center bg-[#EDE6DB] px-8 py-12 sm:px-12 lg:px-20 lg:py-16">
             <span className="inline-flex w-fit rounded-[4px] bg-[#D4AF37] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#1A1A1A]">
               Nueva colección
             </span>
-            <h1 className="font-heading mt-4 text-4xl text-[#1A1A1A] lg:text-5xl">
+            <h1 className="font-heading mt-4 text-4xl text-[#1A1A1A] lg:text-5xl xl:text-6xl">
               Elegancia en tonos neutros
             </h1>
             <p className="mt-3 text-sm text-[#5E5A54] lg:text-base">
@@ -99,7 +99,7 @@ function HomeLanding() {
             </Link>
           </div>
 
-          <div className="relative min-h-[320px] md:min-h-0">
+          <div className="relative min-h-[50vh] md:min-h-0">
             {HERO_SLIDES.map((item, index) => (
               <img
                 key={item.src}
