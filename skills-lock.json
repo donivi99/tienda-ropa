@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "stripe-best-practices": {
+      "commit": "43ac9d1a33de484379ccd7fd9700fc38060667b4",
+      "computedHash": "7bcf1b446406b973864e1af45140147fdd93866dc1a345e92a9e0cc2a56ad577",
+      "skillPath": "skills/stripe-best-practices/SKILL.md",
+      "source": "stripe/ai",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
