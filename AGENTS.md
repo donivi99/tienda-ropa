@@ -1,39 +1,43 @@
-# TiendaRopa — Agentes del proyecto
+# TiendaRopa
 
-E-commerce full-stack: React 19 + Vite + Tailwind 4 + Express + Firebase.
+E-commerce full-stack de ropa. Roles: usuario (comprar) y admin (CRUD productos, pedidos, usuarios).
 
-## Subagentes (roles)
+## Stack
 
-Usa el rol adecuado según la tarea:
+React 19, TypeScript, Tailwind CSS 4, Vite, React Router 7, Express, Firebase Auth + Firestore.
+Pagos: Stripe y PayPal.
 
-| Rol | Cuándo usarlo | Ámbito |
-|-----|---------------|--------|
-| **Frontend Designer** | UI, componentes, estilos, a11y, SEO | `frontend/src/**/*.tsx` |
-| **Cart State** | Carrito, contextos, hooks, tipos | `frontend/src/context/`, `frontend/src/hooks/`, `frontend/src/types/` |
-| **Backend Integration** | API, Firebase, servicios | `backend/src/**` |
-| **Security Audit** | Revisión de seguridad (solo lectura) | Todo el repo |
+## Workspaces
 
-## Comandos del proyecto
+npm workspaces en la raíz:
 
-- `npm install` — instala dependencias de frontend y backend (npm workspaces)
-- `npm run dev` — frontend (3001) + backend (3000)
-- `npm run build` — build producción (frontend + backend)
-- `npm run seed:admin` — crear admin
-- `npm run seed:products` — sembrar catálogo (backend, Admin SDK)
+- `frontend/` — UI (dev: puerto 3001)
+- `backend/` — API Express (dev: puerto 3000)
 
-## Ramas
+## Commands
 
-- `main` — producción (deploy)
-- `develop` — integración; trabajar aquí o en ramas `feature/*` desde `develop`
+Ejecutar desde la raíz del repo:
 
-## Seguridad
+- `npm install` — instala frontend y backend
+- `npm run dev` — ambos en paralelo
+- `npm run build` — build de producción
+- `npm test` — tests frontend + backend
+- `npm run seed:admin` / `npm run seed:products` — solo si se pide explícitamente
 
-- El JWT de sesión se guarda en `localStorage` (riesgo XSS). Mitigar con CSP estricta y sin `dangerouslySetInnerHTML` con datos de usuario.
-- Desplegar reglas Firestore: `firebase deploy --only firestore:rules`
+## Branches
 
-## Reglas críticas
+- `main` — producción
+- `develop` — integración
+- Trabajo en `feature/*` (u otras ramas) desde `develop`
 
-- Nunca commitear `.env`, `frontend/.env` ni `backend/.env`
-- Variables frontend: `import.meta.env.VITE_*`
-- Paleta: negro `#0a0a0a`, dorado `#d4af37`, crema `#f5e6c8`
-- Tipografía: Fraunces (headings y body)
+## Critical rules
+
+- Nunca commitear `.env`, `frontend/.env`, `backend/.env` ni `serviceAccountKey.json`
+- Frontend: solo `import.meta.env.VITE_*`; no hardcodear secretos
+- Precios, stock y roles se validan en el backend; el cliente no es de confianza
+- JWT de sesión en `localStorage` (riesgo XSS): CSP estricta; no usar `dangerouslySetInnerHTML` con datos de usuario
+
+## Nested instructions
+
+- Frontend: `frontend/AGENTS.md`
+- Backend: `backend/AGENTS.md`
